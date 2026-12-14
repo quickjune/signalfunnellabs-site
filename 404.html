@@ -5,21 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found | SignalFunnelLabs</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#070810">
+<meta name="theme-color" content="#E5E8EE">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
+  @font-face{font-family:Satoshi;src:url(/assets/fonts/satoshi-var.woff2) format("woff2");font-weight:300 900;font-display:swap}
+  @font-face{font-family:"JetBrains Mono";src:url(/assets/fonts/jetbrains-mono.woff2) format("woff2");font-weight:400 600;font-display:swap}
   *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#070810;color:#EEF0F7;font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
-  main{max-width:520px}
-  .code{font:500 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:#FF5A36}
-  h1{margin:18px 0 0;font:800 clamp(38px,8vw,64px)/1 system-ui,sans-serif;letter-spacing:-.035em}
-  p{margin:18px 0 0;color:#A0A6BA}
-  a{display:inline-flex;align-items:center;min-height:52px;margin-top:32px;padding:0 26px;border-radius:999px;background:#FF5A36;color:#0A0B12;font-weight:600;text-decoration:none}
-  a:hover{background:#FF7A5C}
-  a:focus-visible{outline:2px solid #8FD3FF;outline-offset:3px}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#E5E8EE;color:#0A0C10;font:17px/1.6 Satoshi,system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;
+    background-image:repeating-linear-gradient(90deg,transparent 0 199px,rgba(10,12,16,.06) 199px 200px)}
+  main{max-width:560px}
+  img{width:220px;margin:0 auto;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 70%,transparent);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 70%,transparent);filter:grayscale(.6);opacity:.8}
+  .code{margin-top:8px;font:500 12.5px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#F0441F}
+  h1{margin:18px 0 0;font-weight:820;font-size:clamp(38px,8vw,64px);line-height:1;letter-spacing:-.05em}
+  p{margin:18px 0 0;color:#535B6C}
+  a{display:inline-flex;align-items:center;height:54px;margin-top:32px;padding:0 26px;border-radius:12px;background:#0B4DFF;color:#fff;font-weight:600;text-decoration:none;box-shadow:0 14px 30px -12px rgba(11,77,255,.65)}
+  a:hover{background:#0040F0}
+  a:focus-visible{outline:2px solid #0B4DFF;outline-offset:3px}
 </style>
 </head>
 <body>
 <main>
+  <picture><source type="image/avif" srcset="/assets/img/funnel-720.avif"><img src="/assets/img/funnel-720.webp" width="720" height="542" alt=""></picture>
   <div class="code">404 / Lost click</div>
   <h1>This click did not make it through.</h1>
   <p>The page you wanted is not here. The one that turns clicks into customers is.</p>

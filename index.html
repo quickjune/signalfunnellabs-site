@@ -3,309 +3,549 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SignalFunnelLabs | Post-click ad revenue systems</title>
-<meta name="description" content="SignalFunnelLabs builds the landing pages, funnels and booking flows that turn paid ad clicks into revenue. Conversion rate optimization, site speed and GEO, delivered as a 30-day revenue sprint.">
-<meta name="theme-color" content="#070810">
+<title>SignalFunnelLabs | Prototype before you commit</title>
+<meta name="description" content="SignalFunnelLabs builds the landing pages, funnels and booking flows that turn paid ad clicks into customers, and puts a live working prototype in your hands before you pay. CRO, speed and GEO in a 30-day revenue sprint.">
+<link rel="canonical" href="https://www.signalfunnellabs.com/">
+<meta name="theme-color" content="#E5E8EE">
 <meta property="og:type" content="website">
-<meta property="og:title" content="SignalFunnelLabs | Post-click ad revenue systems">
-<meta property="og:description" content="SignalFunnelLabs builds the landing pages, funnels and booking flows that turn paid ad clicks into revenue. Conversion rate optimization, site speed and GEO, delivered as a 30-day revenue sprint.">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' rx='7' fill='%23070810'/%3E%3Cpath d='M6 8h18l-7 8.5v6.5l-4 2v-8.5z' fill='none' stroke='%23FF5A36' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta property="og:url" content="https://www.signalfunnellabs.com/">
+<meta property="og:title" content="SignalFunnelLabs | Prototype before you commit">
+<meta property="og:description" content="High-converting landing pages, funnels and booking flows for businesses that pay for traffic. See a live prototype before you pay.">
+<meta property="og:image" content="https://www.signalfunnellabs.com/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/satoshi-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/avif" href="assets/img/funnel-1168.avif" imagesrcset="assets/img/funnel-720.avif 720w, assets/img/funnel-1168.avif 1168w" imagesizes="(max-width: 760px) 92vw, 600px" fetchpriority="high">
 <style>
-/* Layout idea: one long dark "lab" page. Vermilion signal on blue-black ink, mono labels, a falling-clicks funnel as the hero moment. */
+@font-face{font-family:Satoshi;src:url(assets/fonts/satoshi-var.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(assets/fonts/instrument-serif-italic.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(assets/fonts/jetbrains-mono.woff2) format("woff2");font-weight:400 600;font-display:swap}
+@font-face{font-family:SatoshiFallback;src:local("Arial");size-adjust:101%;ascent-override:96%;descent-override:24%}
+
 :root{
-  --bg:#070810; --card:#0F121D; --ink:#EEF0F7; --mute:#A0A6BA; --dim:#8A90A8;
-  --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.17);
-  --signal:#FF5A36; --ice:#8FD3FF;
-  --display:'Bricolage Grotesque','Arial Black',system-ui,sans-serif;
-  --body:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --bg:#E5E8EE; --paper:#F1F3F6; --white:#FFFFFF;
+  --ink:#0A0C10; --ink-2:#1A1E27; --muted:#535B6C; --dim:#646B7A;
+  --line:rgba(10,12,16,.10); --line-2:rgba(10,12,16,.16);
+  --blue:#0B4DFF; --blue-hi:#3D7BFF; --blue-deep:#0035CC; --blue-wash:rgba(11,77,255,.08);
+  --leak:#F0441F; --leak-wash:rgba(240,68,31,.09); --ok:#0E9F6E; --ok-wash:rgba(14,159,110,.1);
+  --sans:Satoshi,SatoshiFallback,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Instrument Serif",Georgia,serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.2,.75,.15,1);
+  --r:18px;
+  --shadow:0 1px 0 rgba(255,255,255,.9) inset,0 1px 2px rgba(10,12,16,.04),0 12px 32px -18px rgba(10,12,16,.18);
 }
-body{margin:0;background:#070810}
-a{color:#FF5A36}
-a:hover{color:#FF8566}
-*{box-sizing:border-box}
-:focus-visible{outline:2px solid #8FD3FF;outline-offset:3px;border-radius:6px}
-
-.page{position:relative;overflow-x:clip;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
-.gridbg{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:72px 72px;-webkit-mask-image:linear-gradient(#000 0,transparent 760px);mask-image:linear-gradient(#000 0,transparent 760px)}
-.glow1{position:absolute;top:-220px;right:-200px;width:820px;height:820px;pointer-events:none;background:radial-gradient(circle,color-mix(in srgb,var(--signal) 24%,transparent),transparent 62%)}
-.glow2{position:absolute;top:1500px;left:-300px;width:760px;height:760px;pointer-events:none;background:radial-gradient(circle,color-mix(in srgb,var(--ice) 11%,transparent),transparent 64%)}
-.glow3{position:absolute;top:4300px;right:-280px;width:760px;height:760px;pointer-events:none;background:radial-gradient(circle,color-mix(in srgb,var(--signal) 13%,transparent),transparent 64%)}
-.layer{position:relative;z-index:1}
-.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 28px}
-.sec{padding:128px 0}
-
-/* type */
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font:500 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--signal)}
-.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--signal);box-shadow:0 0 12px var(--signal);animation:sflPing 2s ease-in-out infinite}
-.h1{margin:22px 0 0;font:800 clamp(42px,6.2vw,80px)/.98 var(--display);letter-spacing:-.035em;text-wrap:balance}
-.h1 .sig{color:var(--signal)}
-.h2{margin:18px 0 0;font:800 clamp(34px,4.6vw,58px)/1.02 var(--display);letter-spacing:-.03em;text-wrap:balance;max-width:880px}
-.h3{margin:0;font:700 22px/1.2 var(--display);letter-spacing:-.015em}
-.lede{margin:22px 0 0;max-width:640px;font-size:19px;line-height:1.6;color:var(--mute);text-wrap:pretty}
-.mono{font-family:var(--mono)}
-.tiny{font:500 12px/1.5 var(--mono);letter-spacing:.06em;color:var(--dim)}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip;font-feature-settings:"ss01","ss02"}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
 p{margin:0}
+h1,h2,h3,h4{margin:0;font-weight:800;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+::selection{background:var(--blue);color:#fff}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:16px;top:-60px;z-index:100;background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px}
+.skip:focus{top:12px}
+em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;font-size:1.08em;line-height:.9}
+.tnum{font-variant-numeric:tabular-nums}
 
-/* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:600 16px/1 var(--body);text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .2s ease,box-shadow .2s ease,background .2s ease,border-color .2s ease}
-.btn-primary{background:var(--signal);color:#0A0B12;box-shadow:0 12px 44px -12px color-mix(in srgb,var(--signal) 75%,transparent)}
-.btn-primary:hover{color:#0A0B12;background:color-mix(in srgb,var(--signal) 88%,#fff);transform:translateY(-2px)}
-.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line2)}
-.btn-ghost:hover{color:var(--ink);border-color:var(--ice);background:rgba(143,211,255,.06)}
-.btn-sm{min-height:42px;padding:0 20px;font-size:14px}
+/* ---------- shared bits ---------- */
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:500 12.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.eyebrow b{font-weight:500;color:var(--dim)}
+.eyebrow::before{content:"";width:7px;height:7px;background:var(--blue);border-radius:2px;transform:rotate(45deg)}
+.h2{font-size:clamp(38px,5.2vw,68px)}
+.lede{font-size:clamp(17px,1.5vw,19.5px);color:var(--muted);max-width:620px;line-height:1.6}
+.sec{position:relative;padding:clamp(88px,11vw,148px) 0;overflow-x:clip}
+.sec-head{display:grid;gap:22px;margin-bottom:clamp(44px,6vw,72px)}
+.sec-head.c{justify-items:center;text-align:center}
+.sec-head.c .lede{margin-inline:auto}
+.x-marks{position:absolute;inset:0;pointer-events:none}
+@media (max-width:1290px){.x-marks{display:none}}
+.x-marks::before,.x-marks::after{content:"+";position:absolute;top:-12px;font:300 22px/1 var(--mono);color:var(--dim)}
+.x-marks::before{left:calc(50% - 612px)}.x-marks::after{right:calc(50% - 612px)}
+.rule{border-top:1px solid var(--line)}
 
-/* nav */
-.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,#070810 74%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-.nav-in{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:72px}
-.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:800 21px/1 var(--display);letter-spacing:-.03em}
-.brand:hover{color:var(--ink)}
-.brand .labs{font-weight:500;color:var(--signal)}
-.nav-links{display:flex;align-items:center;gap:2px}
-.navlink{color:var(--mute);text-decoration:none;font:500 14px/1 var(--body);padding:12px 14px;border-radius:10px;transition:color .2s,background .2s}
-.navlink:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:56px;padding:0 26px;border-radius:12px;font-weight:600;font-size:17px;letter-spacing:-.01em;white-space:nowrap;transition:transform .35s var(--ease),background-color .25s,box-shadow .35s var(--ease),border-color .25s}
+.btn svg{width:18px;height:18px;transition:transform .35s var(--ease)}
+.btn:hover svg.arr{transform:translateX(4px)}
+.btn-p{background:var(--blue);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.28) inset,0 -2px 0 rgba(0,0,0,.12) inset,0 14px 30px -12px rgba(11,77,255,.65)}
+.btn-p:hover{background:#0040F0;transform:translateY(-2px);box-shadow:0 1px 0 rgba(255,255,255,.28) inset,0 -2px 0 rgba(0,0,0,.12) inset,0 20px 40px -14px rgba(11,77,255,.75)}
+.btn-g{background:rgba(255,255,255,.6);border:1px solid var(--line-2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.btn-g:hover{background:#fff;transform:translateY(-2px);border-color:rgba(10,12,16,.24)}
+.btn-w{background:#fff;color:var(--ink)}
+.btn-w:hover{transform:translateY(-2px);background:#EEF2FF}
+.btn-sm{height:42px;padding:0 18px;font-size:15px;border-radius:10px}
 
-/* hero */
-.hero{padding:76px 0 96px}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:56px;align-items:center}
-.rise{animation:sflRise .9s cubic-bezier(.2,.7,.2,1) both}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
-.chip{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid var(--line2);border-radius:999px;font:500 12px/1 var(--mono);letter-spacing:.04em;color:var(--mute)}
-.chip i{width:6px;height:6px;border-radius:50%;background:var(--ice);display:block}
+/* reveal */
+[data-r]{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i,0) * 90ms)}
+[data-r].in{opacity:1;transform:none}
 
-.vis{position:relative;width:100%;max-width:430px;margin:0 auto;aspect-ratio:400/520}
-.vis svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.sfl-p{position:absolute;width:6px;height:6px;margin-left:-3px;border-radius:50%;opacity:0;animation-iteration-count:infinite;animation-timing-function:linear}
-.sfl-p.lost{background:#7C84A0}
-.sfl-p.win{width:9px;height:9px;margin-left:-4.5px;background:var(--signal);box-shadow:0 0 16px 2px var(--signal);animation-name:sflWin}
-.l0{animation-name:sflL0}.l1{animation-name:sflL1}.l2{animation-name:sflL2}.l3{animation-name:sflL3}
-.l4{animation-name:sflL4}.l5{animation-name:sflL5}.l6{animation-name:sflL6}.l7{animation-name:sflL7}
-.node{position:absolute;left:50%;top:92%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;display:grid;place-items:center;background:#120C0B;border:1.5px solid var(--signal);color:var(--signal);font:800 28px/1 var(--display)}
-.node::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:1px solid var(--signal);animation:sflPulse 2.4s ease-out infinite}
-.vlabel{position:absolute;font:500 11px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
-.vlabel b{display:block;font-weight:500;color:var(--ice)}
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background-color .35s,border-color .35s,box-shadow .35s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(236,239,243,.78);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);border-bottom-color:var(--line)}
+.nav-in{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.logo svg{width:30px;height:30px;flex:none}
+.logo .nm span{font-weight:500;color:var(--muted)}
+.links{display:flex;align-items:center;gap:6px}
+.links a{position:relative;padding:8px 12px;font-size:15px;font-weight:500;color:var(--muted);border-radius:8px;transition:color .2s,background-color .2s}
+.links a:hover{color:var(--ink);background:rgba(255,255,255,.6)}
+.new{display:inline-block;margin-left:6px;padding:3px 6px 2px;border-radius:5px;font:600 9.5px/1 var(--mono);letter-spacing:.08em;color:var(--blue);background:var(--blue-wash);vertical-align:2px}
+.nav-cta{display:flex;align-items:center;gap:8px}
+.nav-cta .call{padding:10px 14px;font-weight:600;font-size:15px;border-radius:10px;transition:background-color .2s}
+.nav-cta .call:hover{background:rgba(255,255,255,.65)}
+.burger{display:none;width:44px;height:44px;border-radius:10px;align-items:center;justify-content:center;border:1px solid var(--line-2);background:rgba(255,255,255,.6)}
+.burger span{position:relative;width:18px;height:1.5px;background:var(--ink);transition:background-color .2s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:18px;height:1.5px;background:var(--ink);transition:transform .3s var(--ease)}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.nav.open .burger span{background:transparent}
+.nav.open .burger span::before{transform:translateY(6px) rotate(45deg)}
+.nav.open .burger span::after{transform:translateY(-6px) rotate(-45deg)}
+.mmenu{display:none}
 
-/* marquee */
-.band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.015);overflow:hidden}
-.band-in{display:flex;align-items:center;gap:36px;padding:22px 0}
-.band-lead{flex:none;font:500 12px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);padding-left:28px}
-.marq-mask{overflow:hidden;flex:1;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.marq{display:flex;width:max-content;animation:sflMarq 44s linear infinite}
-.marq span{display:inline-flex;align-items:center;gap:14px;padding-right:44px;font:700 20px/1 var(--display);letter-spacing:-.01em;color:#C9CDDB;white-space:nowrap}
-.marq span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--signal);opacity:.8;display:block}
+/* ---------- hero ---------- */
+.hero{position:relative;padding:136px 0 0;text-align:center;overflow:hidden;isolation:isolate}
+.guides{position:absolute;inset:0;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.guides i{position:absolute;top:0;bottom:0;width:0;border-left:1px dashed rgba(10,12,16,.085)}
+.guides i:nth-child(1){left:calc(50% - 600px)}.guides i:nth-child(2){left:calc(50% - 400px)}.guides i:nth-child(3){left:calc(50% - 250px)}
+.guides i:nth-child(4){left:calc(50% + 250px)}.guides i:nth-child(5){left:calc(50% + 400px)}.guides i:nth-child(6){left:calc(50% + 600px)}
+.guides b{position:absolute;left:0;right:0;height:0;border-top:1px dashed rgba(10,12,16,.075)}
+.guides b:nth-of-type(1){top:258px}.guides b:nth-of-type(2){top:540px}.guides b:nth-of-type(3){top:1000px}
+.hero::before{content:"";position:absolute;z-index:-1;left:50%;top:520px;width:1100px;height:700px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,255,255,.85),rgba(255,255,255,0))}
+.pill{display:inline-flex;align-items:center;gap:12px;padding:10px 20px 10px 16px;border-radius:999px;background:rgba(255,255,255,.72);border:1px solid var(--line);box-shadow:0 1px 0 #fff inset,0 6px 20px -12px rgba(10,12,16,.25);font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.dot{position:relative;width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.dot::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid var(--blue);opacity:0;animation:ping 2.4s var(--ease) infinite}
+@keyframes ping{0%{transform:scale(.4);opacity:.8}100%{transform:scale(1.6);opacity:0}}
+.hero h1{margin:30px auto 0;font-size:clamp(46px,6.3vw,94px);font-weight:820;letter-spacing:-.055em;line-height:.96}
+.hero h1 .w{display:inline-block}
+@media (min-width:1000px){.hero h1{white-space:nowrap}}
+.hero .sub{margin:28px auto 0;max-width:760px;font-size:clamp(17.5px,1.7vw,21px);line-height:1.55;color:#454C5C}
+.hero .ctas{margin-top:40px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.trust{margin-top:22px;display:flex;justify-content:center;flex-wrap:wrap;gap:6px 14px;font-size:14.5px;color:var(--muted)}
+.trust span+span::before{content:"·";margin-right:14px;color:var(--dim)}
 
-/* leaks */
-.leaks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:64px;margin-top:72px}
-.leak{display:grid;grid-template-columns:56px minmax(0,1fr);gap:20px;padding:36px 0;border-top:1px solid var(--line2)}
-.leak .ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:var(--signal);background:color-mix(in srgb,var(--signal) 10%,transparent);border:1px solid color-mix(in srgb,var(--signal) 28%,transparent)}
-.leak .no{font:500 12px/1 var(--mono);letter-spacing:.14em;color:var(--dim);margin-bottom:10px}
-.leak p{margin-top:10px;color:var(--mute);max-width:460px}
+.stage{position:relative;margin:34px auto 0;padding-bottom:40px}
+.fbox{position:relative;width:min(620px,86vw);margin:0 auto;aspect-ratio:1168/880;container-type:size}
+.fbox picture,.fbox img{width:100%;height:100%}
+.fbox img{-webkit-mask-image:radial-gradient(ellipse 52% 54% at 50% 50%,#000 78%,transparent 100%);mask-image:radial-gradient(ellipse 52% 54% at 50% 50%,#000 78%,transparent 100%)}
+.beam{position:absolute;left:calc(50% - 1.5px);top:12%;height:71%;width:3px;overflow:hidden;mix-blend-mode:screen;border-radius:3px}
+.beam::after{content:"";position:absolute;left:0;right:0;top:-30%;height:30%;background:linear-gradient(transparent,#9DC0FF 40%,#fff 55%,#9DC0FF 70%,transparent);animation:beam 2.6s cubic-bezier(.55,.05,.4,1) infinite;filter:drop-shadow(0 0 6px #4C8DFF)}
+@keyframes beam{to{transform:translateY(440%)}}
+.p{position:absolute;left:50%;top:21%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#5E92FF;box-shadow:0 0 0 2px rgba(94,146,255,.18),0 0 12px 2px rgba(61,123,255,.7);opacity:0;animation:flow 3.6s cubic-bezier(.45,0,.55,1) infinite;animation-delay:var(--d)}
+@keyframes flow{0%{transform:translate(var(--x),0) scale(.5);opacity:0}10%{opacity:1}52%{transform:translate(calc(var(--x) * .14),31cqh) scale(1);opacity:1}88%{opacity:.9}100%{transform:translate(0,60cqh) scale(.4);opacity:0}}
+.co{position:absolute;display:flex;align-items:center;gap:14px;transform:translateY(-50%);font:500 13px/1 var(--mono);letter-spacing:.06em;white-space:nowrap;text-transform:uppercase}
+.co .n{color:var(--dim)}
+.co i{display:block;width:84px;height:1px;background:rgba(10,12,16,.3);transform-origin:right}
+.co.r i{transform-origin:left}
+.co i::after{content:"";position:absolute;width:5px;height:5px;margin-top:-2px;border-radius:50%;background:var(--ink)}
+.co.l i{position:relative}.co.l i::after{right:-3px}
+.co.r i{position:relative}.co.r i::after{left:-3px}
+.co.c1{right:82%;top:25%}.co.c2{left:77%;top:41%}.co.c3{right:62.5%;top:61%}.co.c4{left:60%;top:80%}
+.co-list{display:none}
 
-/* system */
-.rail{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:80px}
-.rail::before{content:"";position:absolute;left:0;right:0;top:13px;height:1px;background:linear-gradient(90deg,var(--signal),color-mix(in srgb,var(--signal) 10%,transparent))}
-.step{position:relative;padding-top:48px}
-.step .pin{position:absolute;top:6px;left:0;width:15px;height:15px;border-radius:50%;background:var(--bg);border:2px solid var(--signal);box-shadow:0 0 18px color-mix(in srgb,var(--signal) 70%,transparent)}
-.step .n{font:500 12px/1 var(--mono);letter-spacing:.14em;color:var(--signal);margin-bottom:14px}
-.step p{margin-top:12px;color:var(--mute);font-size:16px}
-.step .out{margin-top:20px;display:inline-block;font:500 11px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ice);border:1px solid rgba(143,211,255,.28);border-radius:8px;padding:7px 10px}
+/* hero load choreography */
+.ld{animation:rise 1s var(--ease) both;animation-delay:var(--t,0ms)}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.ld-img{animation:lift 1.4s var(--ease) both;animation-delay:.55s}
+@keyframes lift{from{opacity:0;transform:translateY(40px) scale(.97)}to{opacity:1;transform:none}}
+.co{animation:fade .6s var(--ease) both;animation-delay:var(--t)}
+.co i{animation:draw .7s var(--ease) both;animation-delay:calc(var(--t) - 200ms)}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes draw{from{transform:scaleX(0)}to{transform:none}}
 
-/* before / after */
-.ba-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:48px;margin-top:56px;align-items:start}
-.toggle{display:inline-flex;padding:5px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.03)}
-.tg{min-height:44px;padding:0 26px;border-radius:999px;border:0;background:transparent;color:var(--mute);font:600 15px/1 var(--body);cursor:pointer;transition:background .2s,color .2s}
-.tg:hover{color:var(--ink)}
-.tg.on{background:var(--signal);color:#0A0B12}
-.browser{border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:#0B0D16;box-shadow:0 40px 90px -40px rgba(0,0,0,.9)}
-.bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.03)}
-.bar i{width:10px;height:10px;border-radius:50%;background:#2A2F42;display:block}
-.bar .url{margin-left:12px;flex:1;max-width:320px;padding:6px 12px;border-radius:8px;background:rgba(255,255,255,.05);font:500 12px/1 var(--mono);color:var(--dim)}
-.mockbody{padding:22px;min-height:440px;display:flex;flex-direction:column;gap:18px}
-.m-nav{display:flex;align-items:center;gap:10px}
-.m-nav .lg{width:70px;height:16px;border-radius:5px;background:#2A2F42}
-.m-nav .it{width:34px;height:8px;border-radius:4px;background:#222638}
-.m-pop{padding:10px 14px;border-radius:10px;background:#2B2A1E;border:1px solid #4B4727;color:#D9D2A0;font-size:13px}
-.m-h-old{font:600 24px/1.2 var(--body);color:#7E849C}
-.m-line{height:9px;border-radius:5px;background:#1E2234}
-.m-btns{display:flex;flex-wrap:wrap;gap:10px}
-.m-btn-old{padding:11px 16px;border-radius:8px;border:1px solid #2F3550;color:#7E849C;font-size:14px}
-.m-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:auto}
-.m-tiles div{height:64px;border-radius:10px;background:#141828}
-.m-eyebrow{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ice)}
-.m-h-new{font:800 clamp(28px,3.4vw,40px)/1.02 var(--display);letter-spacing:-.03em}
-.m-h-new em{font-style:normal;color:var(--signal)}
-.m-widget{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:10px;align-items:stretch;padding:12px;border-radius:16px;border:1px solid var(--line2);background:rgba(255,255,255,.04)}
-.m-field{padding:10px 14px;border-radius:10px;background:rgba(255,255,255,.05);font:500 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
-.m-field b{display:block;margin-top:2px;font:600 15px/1.2 var(--body);letter-spacing:0;text-transform:none;color:var(--ink)}
-.m-go{display:inline-flex;align-items:center;padding:0 22px;border-radius:12px;background:var(--signal);color:#0A0B12;font:700 15px/1 var(--body)}
-.m-proof{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;color:var(--mute)}
-.m-proof b{color:var(--ink);font-weight:600}
-.notes{display:flex;flex-direction:column;gap:0;margin-top:28px}
-.note{display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;padding:22px 0;border-top:1px solid var(--line)}
-.note .k{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:500 12px/1 var(--mono);color:#0A0B12;background:var(--signal)}
-.note.bad .k{background:#5A6080;color:#fff}
-.note b{display:block;font:700 17px/1.3 var(--display);margin-bottom:4px}
-.note span{color:var(--mute);font-size:15px}
+/* ---------- channels ---------- */
+.chan{border-block:1px solid var(--line);background:rgba(255,255,255,.35)}
+.chan-in{display:flex;align-items:center;gap:18px 36px;flex-wrap:wrap;justify-content:space-between;padding:26px 0}
+.cg{display:flex;align-items:center;gap:12px 26px;flex-wrap:wrap}
+.chan .lbl{max-width:120px}
+.chan .lbl{font:500 11.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.chan ul{display:flex;flex-wrap:wrap;gap:8px 26px;margin:0;padding:0;list-style:none;font-weight:700;font-size:19px;letter-spacing:-.02em;color:#596073}
+.chan ul.ai{color:var(--ink-2)}
+.chan .sep{width:1px;height:28px;background:var(--line-2)}
 
-/* services bento */
-.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:64px}
-.tile{position:relative;overflow:hidden;padding:30px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.012));transition:border-color .3s,transform .3s}
-.tile:hover{border-color:color-mix(in srgb,var(--signal) 55%,transparent);transform:translateY(-3px)}
-.tile .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:var(--signal);background:color-mix(in srgb,var(--signal) 10%,transparent);border:1px solid color-mix(in srgb,var(--signal) 26%,transparent);margin-bottom:22px}
-.tile p{margin-top:10px;color:var(--mute);font-size:16px}
-.t-a{grid-column:span 4}.t-b{grid-column:span 2}.t-c{grid-column:span 2}.t-d{grid-column:span 2}.t-e{grid-column:span 2}.t-f{grid-column:span 6}
-.bars{display:flex;align-items:flex-end;gap:7px;height:110px;margin-top:26px}
-.bars i{flex:1;display:block;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,var(--signal),color-mix(in srgb,var(--signal) 15%,transparent));transform-origin:bottom;animation:sflGrow 1.4s cubic-bezier(.2,.7,.2,1) both}
-.chat{margin-top:22px;display:flex;flex-direction:column;gap:10px}
-.bub{max-width:92%;padding:11px 14px;border-radius:14px;font-size:14px;line-height:1.45}
-.bub.q{align-self:flex-end;background:rgba(255,255,255,.07);color:var(--ink)}
-.bub.a{background:color-mix(in srgb,var(--signal) 12%,transparent);border:1px solid color-mix(in srgb,var(--signal) 30%,transparent);color:#F4D9D2}
-.t-f-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
-.pipe{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-.pipe span{padding:10px 12px;border:1px solid var(--line2);border-radius:10px}
-.pipe em{font-style:normal;color:var(--signal)}
+/* ---------- leaks ---------- */
+.leaks{background:var(--paper)}
+.leaks-g{display:grid;grid-template-columns:5fr 7fr;gap:clamp(40px,6vw,96px);align-items:start}
+.leaks-l{position:sticky;top:120px;display:grid;gap:24px}
+.leaks-l .h2{font-size:clamp(38px,4.6vw,60px)}
+.leaks-l .h2 .red{color:var(--leak)}
+.meter{margin-top:10px;padding:18px 20px;border-radius:14px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);display:grid;gap:12px}
+.meter-top{display:flex;justify-content:space-between;font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.meter-top b{color:var(--leak);font-weight:600}
+.meter-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.meter-bar i{height:8px;border-radius:3px;background:#E7E9EE;transition:background-color .5s var(--ease),box-shadow .5s}
+.meter-bar i.on{background:var(--leak);box-shadow:0 0 12px rgba(240,68,31,.45)}
+.leak-list{display:grid;gap:16px}
+.leak{display:grid;grid-template-columns:1fr 200px;gap:28px;align-items:center;padding:28px;border-radius:var(--r);background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);transition:transform .5s var(--ease),border-color .4s}
+.leak:hover{transform:translateY(-3px);border-color:rgba(240,68,31,.35)}
+.leak .tag{font:600 11.5px/1 var(--mono);letter-spacing:.12em;color:var(--leak)}
+.leak h3{margin-top:14px;font-size:clamp(21px,2vw,25px);letter-spacing:-.025em;line-height:1.15}
+.leak p{margin-top:10px;color:var(--muted);font-size:16px;line-height:1.55}
+.viz{height:132px;border-radius:12px;background:#F5F6F9;border:1px solid var(--line);position:relative;overflow:hidden;display:grid;place-items:center}
+/* leak 1: slow phone */
+.phone{width:70px;height:112px;margin-top:22px;border-radius:12px 12px 0 0;border:2px solid #C9CDD6;border-bottom:0;background:#fff;padding:12px 8px;display:grid;align-content:start;gap:6px}
+.phone .pb{height:3px;border-radius:2px;background:#E7E9EE;overflow:hidden}
+.phone .pb::after{content:"";display:block;height:100%;width:62%;background:var(--leak);animation:stall 3s ease-out infinite}
+@keyframes stall{0%{width:0}40%{width:58%}100%{width:62%}}
+.phone .sk{height:7px;border-radius:3px;background:linear-gradient(90deg,#EEF0F3 25%,#F7F8FA 50%,#EEF0F3 75%);background-size:200% 100%;animation:shimmer 1.4s linear infinite}
+.phone .sk.b{height:28px}
+@keyframes shimmer{to{background-position:-200% 0}}
+.viz .read{position:absolute;right:10px;top:10px;font:600 11px/1 var(--mono);color:var(--leak);background:var(--leak-wash);padding:5px 7px;border-radius:6px}
+/* leak 2: mismatch */
+.mm{display:grid;grid-template-columns:1fr 18px 1fr;align-items:center;gap:8px;padding:0 12px;width:100%}
+.mm .card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px;display:grid;gap:5px}
+.mm small{font:600 8.5px/1 var(--mono);letter-spacing:.1em;color:var(--dim)}
+.mm b{font-size:10.5px;line-height:1.2;letter-spacing:-.01em}
+.mm .ne{font:600 18px/1 var(--sans);color:var(--leak);text-align:center}
+/* leak 3: doors */
+.doors{display:grid;grid-template-columns:repeat(3,44px);gap:7px;position:relative}
+.doors span{height:22px;border-radius:5px;background:#fff;border:1px solid #D2D6DE}
+.doors span:nth-child(3n+1){background:#E8ECF5}
+.cursor{position:absolute;width:14px;height:14px;left:0;top:0;animation:wander 4.5s ease-in-out infinite}
+@keyframes wander{0%{transform:translate(10px,6px)}25%{transform:translate(110px,30px)}50%{transform:translate(60px,4px)}75%{transform:translate(20px,34px)}100%{transform:translate(10px,6px)}}
+/* leak 4: dead end form */
+.dead{width:130px;display:grid;gap:6px}
+.dead span{height:14px;border-radius:4px;background:#fff;border:1px solid #D2D6DE}
+.dead em{height:20px;border-radius:5px;background:#C9CDD6;font:600 9px/20px var(--mono);color:#fff;text-align:center;font-style:normal;letter-spacing:.1em}
+.stamp{position:absolute;right:12px;bottom:14px;padding:4px 8px;border:1.5px solid var(--leak);border-radius:6px;color:var(--leak);font:700 11px/1 var(--mono);letter-spacing:.08em;transform:rotate(-8deg);animation:stamp 3s var(--ease) infinite}
+@keyframes stamp{0%,30%{opacity:0;transform:rotate(-8deg) scale(1.6)}40%,90%{opacity:1;transform:rotate(-8deg) scale(1)}100%{opacity:0}}
 
-/* calculator */
-.calc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:60px}
-.panel{padding:36px;border-radius:28px;border:1px solid var(--line2);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.01))}
-.ctl{display:flex;flex-direction:column;gap:12px;padding:20px 0;border-top:1px solid var(--line)}
-.ctl:first-child{border-top:0;padding-top:0}
-.ctl-top{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
-.ctl label{font:500 14px/1.3 var(--body);color:var(--mute)}
-.ctl output{font:700 22px/1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-input[type=range]{width:100%;height:28px;accent-color:var(--signal);cursor:pointer;background:transparent}
-.out-panel{position:relative;overflow:hidden;border-color:color-mix(in srgb,var(--signal) 45%,transparent);background:radial-gradient(circle at 80% 0%,color-mix(in srgb,var(--signal) 20%,transparent),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01))}
-.big{margin-top:12px;font:800 clamp(52px,7vw,96px)/.95 var(--display);letter-spacing:-.045em;color:var(--signal);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.big small{font-size:.32em;letter-spacing:-.01em;color:var(--mute);font-weight:500}
-.rows{margin-top:30px;display:flex;flex-direction:column}
-.rw{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
-.rw b{font:600 18px/1 var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
+/* ---------- moves ---------- */
+.rail{position:relative;height:2px;margin:0 12.5% 44px;background:var(--line-2)}
+.rail::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--blue),var(--blue-hi));transform-origin:left;transform:scaleX(0);transition:transform 2.2s var(--ease) .2s;box-shadow:0 0 14px rgba(11,77,255,.6)}
+.moves.in .rail::after{transform:none}
+.rail i{position:absolute;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--bg);border:2px solid var(--line-2);transition:background-color .4s,border-color .4s,box-shadow .4s}
+.rail i:nth-child(1){left:0}.rail i:nth-child(2){left:33.33%}.rail i:nth-child(3){left:66.66%}.rail i:nth-child(4){left:100%}
+.moves.in .rail i{background:var(--blue);border-color:#fff;box-shadow:0 0 0 4px rgba(11,77,255,.18),0 0 16px rgba(11,77,255,.7)}
+.moves.in .rail i:nth-child(1){transition-delay:.2s}.moves.in .rail i:nth-child(2){transition-delay:.9s}.moves.in .rail i:nth-child(3){transition-delay:1.6s}.moves.in .rail i:nth-child(4){transition-delay:2.3s}
+.move-g{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.move{position:relative;display:flex;flex-direction:column;gap:14px;padding:30px 26px 24px;border-radius:var(--r);background:rgba(255,255,255,.66);border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;transition:transform .5s var(--ease),background-color .3s}
+.move:hover{transform:translateY(-4px);background:#fff}
+.move .big{position:absolute;right:-8px;top:-22px;font:800 120px/1 var(--sans);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px rgba(10,12,16,.08)}
+.move .tag{font:600 11.5px/1 var(--mono);letter-spacing:.12em;color:var(--blue)}
+.move h3{font-size:27px;letter-spacing:-.03em}
+.move p{color:var(--muted);font-size:15.5px;line-height:1.55;flex:1}
+.get{margin-top:8px;padding-top:16px;border-top:1px dashed var(--line-2);display:flex;align-items:center;justify-content:space-between;gap:10px;font:500 12px/1.3 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--dim)}
+.get b{font-weight:600;color:var(--ink);text-align:right}
 
-/* manifesto */
-.manifesto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:72px;border-top:1px solid var(--line2)}
-.pr{padding:36px 32px 8px 0}
-.pr + .pr{padding-left:32px;border-left:1px solid var(--line)}
-.pr .n{font:500 12px/1 var(--mono);letter-spacing:.14em;color:var(--signal);margin-bottom:16px}
-.pr p{margin-top:12px;color:var(--mute);font-size:16px}
+/* ---------- before / after ---------- */
+.see{background:var(--ink);color:#fff;overflow:hidden}
+.see .eyebrow{color:#fff}.see .eyebrow b{color:#7D8496}
+.see .lede{color:#A2A8B8}
+.see::before{content:"";position:absolute;left:50%;top:0;width:900px;height:500px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(11,77,255,.28),transparent);pointer-events:none}
+.seg{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:5px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+.seg button{position:relative;z-index:1;height:44px;padding:0 28px;border-radius:10px;font-weight:600;font-size:15.5px;color:#A2A8B8;transition:color .3s}
+.seg button[aria-pressed=true]{color:var(--ink)}
+.seg .thumb{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:10px;background:#fff;transition:transform .5s var(--ease)}
+.seg.after .thumb{transform:translateX(100%)}
+.demo{display:grid;grid-template-columns:1.6fr 1fr;gap:28px;margin-top:40px;align-items:start}
+.browser{border-radius:16px;background:#fff;color:var(--ink);overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08)}
+.bbar{display:flex;align-items:center;gap:7px;height:42px;padding:0 14px;background:#F0F2F5;border-bottom:1px solid var(--line)}
+.bbar i{width:10px;height:10px;border-radius:50%;background:#D5D8DF}
+.bbar .url{flex:1;max-width:320px;margin:0 auto;height:26px;border-radius:7px;background:#fff;border:1px solid var(--line);font:500 11.5px/24px var(--mono);color:var(--dim);text-align:center}
+.screen{position:relative;height:430px}
+.mock{position:absolute;inset:0;transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.mock[hidden]{display:block;opacity:0;transform:scale(.985);pointer-events:none;visibility:hidden}
+/* before mock */
+.mb{padding:22px 26px;background:#FAFAF8;height:100%}
+.mb-nav{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#888}
+.mb-nav b{font-size:14px;color:#333}
+.mb-nav span{display:flex;gap:12px}
+.mb-hero{margin-top:26px;height:150px;border-radius:8px;background:linear-gradient(135deg,#d7d7d2,#c4c4bf);display:grid;place-items:center;color:#fff;font-size:26px;font-weight:700;letter-spacing:-.02em}
+.mb-btns{margin-top:20px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mb-btns span{padding:10px 0;border-radius:6px;text-align:center;font-size:12px;font-weight:600;background:#6b7280;color:#fff}
+.mb-lines{margin-top:18px;display:grid;gap:7px}.mb-lines i{height:8px;border-radius:4px;background:#e5e5e1}
+.mb-pop{position:absolute;left:50%;top:52%;width:62%;transform:translate(-50%,-50%);background:#fff;border-radius:12px;padding:22px;box-shadow:0 30px 60px -10px rgba(0,0,0,.35);text-align:center;font-size:15px;font-weight:600;line-height:1.35}
+.mb-shade{position:absolute;inset:0;background:rgba(20,20,20,.38)}
+.mb-pop .x{position:absolute;right:10px;top:8px;font-size:14px;color:#999}
+.mb-pop .in{margin-top:14px;display:flex;gap:6px}.mb-pop .in i{flex:1;height:30px;border:1px solid #ddd;border-radius:6px}.mb-pop .in b{width:70px;border-radius:6px;background:#6b7280}
+/* after mock */
+.ma{display:grid;grid-template-columns:1.1fr 1fr;height:100%}
+.ma-l{padding:26px 24px;display:flex;flex-direction:column;gap:12px}
+.ma-l small{font:600 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ok)}
+.ma-l .mh{margin:0;font-weight:800;font-size:25px;letter-spacing:-.035em;line-height:1.05}
+.ma-l p{font-size:12.5px;color:var(--muted);line-height:1.45}
+.book{margin-top:4px;padding:12px;border-radius:12px;border:1px solid var(--line);box-shadow:0 10px 24px -14px rgba(10,12,16,.3);display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.book label{display:grid;gap:3px;padding:7px 9px;border-radius:8px;background:#F4F5F8;font:600 9px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.book label span{font:600 12px/1.2 var(--sans);letter-spacing:0;text-transform:none;color:var(--ink)}
+.book .go{grid-column:1/-1;height:38px;border-radius:9px;background:var(--blue);color:#fff;font-weight:700;font-size:13.5px;display:grid;place-items:center}
+.proof{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;font-weight:600;color:var(--muted)}
+.proof .st{color:#F5A400;letter-spacing:1px}
+.ma-r{position:relative;background:#DCE6EC}
+.ma-r img{width:100%;height:100%;object-fit:cover}
+.pin{position:absolute;z-index:3;width:26px;height:26px;margin:-13px;border-radius:50%;display:grid;place-items:center;font:700 12px/1 var(--mono);color:#fff;background:var(--leak);box-shadow:0 0 0 5px rgba(240,68,31,.22)}
+.pin::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid currentColor;opacity:.0;animation:ping 2.2s infinite}
+.ma .pin,.notes.ok .num{background:var(--ok);box-shadow:0 0 0 5px rgba(14,159,110,.22)}
+.notes{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.notes li{display:grid;grid-template-columns:30px 1fr;gap:14px;padding:18px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09)}
+.notes .num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 13px/1 var(--mono);background:var(--leak)}
+.notes b{display:block;font-size:17px;letter-spacing:-.015em}
+.notes span{display:block;margin-top:4px;color:#A2A8B8;font-size:14.5px;line-height:1.5}
+.notes[hidden]{display:none}
+.cap{margin-top:16px;font:500 12px/1.5 var(--mono);color:#7D8496}
 
-/* sprint + tiers */
-.weeks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:64px}
-.wk{padding:28px;border-radius:22px;border:1px solid var(--line);background:rgba(255,255,255,.025);display:flex;flex-direction:column;gap:12px}
-.wk .w{font:500 12px/1 var(--mono);letter-spacing:.14em;color:var(--signal)}
-.wk p{color:var(--mute);font-size:15px}
-.wk .out{margin-top:auto;padding-top:12px;font:500 11px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ice)}
-.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:88px;align-items:stretch}
-.tier{position:relative;display:flex;flex-direction:column;gap:18px;padding:34px;border-radius:26px;border:1px solid var(--line);background:rgba(255,255,255,.025)}
-.tier.core{border-color:color-mix(in srgb,var(--signal) 60%,transparent);background:radial-gradient(circle at 50% 0%,color-mix(in srgb,var(--signal) 17%,transparent),transparent 62%),rgba(255,255,255,.03);box-shadow:0 30px 90px -40px color-mix(in srgb,var(--signal) 70%,transparent)}
-.tier .tag{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ice)}
-.tier.core .tag{color:var(--signal)}
-.price{font:800 40px/1 var(--display);letter-spacing:-.03em}
-.price small{font:500 15px/1 var(--body);color:var(--mute);letter-spacing:0}
-.ph{display:inline-block;padding:4px 10px;border-radius:8px;border:1px dashed var(--line2);color:var(--ice);font:500 14px/1.3 var(--mono);letter-spacing:0}
-.tier ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;color:var(--mute);font-size:15px}
-.tier li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:12px}
-.tier li::before{content:"";width:8px;height:8px;margin-top:8px;background:var(--signal);transform:rotate(45deg)}
-.tier .btn{margin-top:auto}
+/* ---------- capabilities ---------- */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.tile{position:relative;display:flex;flex-direction:column;gap:12px;padding:30px;border-radius:22px;background:rgba(255,255,255,.72);border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;min-height:290px}
+.tile h3{font-size:24px;letter-spacing:-.03em}
+.tile p{color:var(--muted);font-size:15.5px;line-height:1.55;max-width:46ch}
+.tile .ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:var(--blue-wash);color:var(--blue)}
+.tile .ic svg{width:20px;height:20px}
+.t-a{grid-column:span 4;display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:end}
+.t-b,.t-c,.t-d,.t-e{grid-column:span 2}
+.t-b{grid-row:span 1}
+.t-f{grid-column:span 6;background:var(--ink);color:#fff;display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center;min-height:0;border:0}
+.t-f p{color:#A2A8B8}
+.t-f .ic{background:rgba(61,123,255,.16);color:#8FB2FF}
+.bars{display:flex;align-items:flex-end;gap:10px;height:170px;padding:0 4px;border-bottom:1px solid var(--line-2)}
+.bars i{flex:1;height:100%;border-radius:6px 6px 2px 2px;background:linear-gradient(#C8D6FF,#E3EAFF);transform-origin:bottom;transform:scaleY(.05);transition:transform 1.2s var(--ease)}
+.bars i:last-child{background:linear-gradient(var(--blue),var(--blue-hi));box-shadow:0 10px 30px -6px rgba(11,77,255,.6)}
+.in .bars i{transform:scaleY(var(--h))}
+.in .bars i:nth-child(2){transition-delay:.08s}.in .bars i:nth-child(3){transition-delay:.16s}.in .bars i:nth-child(4){transition-delay:.24s}.in .bars i:nth-child(5){transition-delay:.32s}.in .bars i:nth-child(6){transition-delay:.4s}
+.tile .mini-cap{margin-top:10px;font:500 11px/1.4 var(--mono);letter-spacing:.04em;color:var(--dim)}
+.lp{margin-top:auto;border-radius:12px;border:1px solid var(--line);background:#fff;padding:14px;display:grid;gap:7px}
+.lp i{height:7px;border-radius:3px;background:#E9EBF0}
+.lp i.h{height:12px;width:70%;background:#C9CFDB}
+.lp b{height:26px;border-radius:7px;background:var(--blue);width:55%;margin-top:4px;box-shadow:0 8px 18px -8px rgba(11,77,255,.8)}
+.steps{margin-top:auto;display:flex;align-items:center;gap:6px;font:600 11.5px/1 var(--mono);letter-spacing:.04em}
+.steps span{padding:9px 10px;border-radius:8px;background:#fff;border:1px solid var(--line)}
+.steps span.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.steps em{color:var(--dim);font-style:normal}
+.gauges{margin-top:auto;display:flex;gap:14px}
+.g{display:grid;justify-items:center;gap:6px;font:600 10.5px/1 var(--mono);letter-spacing:.06em;color:var(--muted)}
+.g svg{width:62px;height:62px;transform:rotate(-90deg)}
+.g circle{fill:none;stroke-width:6}
+.g .bg{stroke:#E6E9EE}.g .fg{stroke:var(--ok);stroke-linecap:round;stroke-dasharray:163;stroke-dashoffset:163;transition:stroke-dashoffset 1.6s var(--ease) .2s}
+.in .g .fg{stroke-dashoffset:var(--o)}
+.path{margin-top:auto;position:relative;display:flex;justify-content:space-between;align-items:center;padding:0 2px}
+.path::before{content:"";position:absolute;left:12px;right:12px;top:50%;height:2px;background:repeating-linear-gradient(90deg,var(--line-2) 0 6px,transparent 6px 11px)}
+.path span{position:relative;width:38px;height:38px;border-radius:11px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font:700 11px/1 var(--mono)}
+.path span:last-child{background:var(--ink);color:#fff;border-color:var(--ink)}
+.path .pkt{position:absolute;top:50%;left:12px;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--blue);box-shadow:0 0 10px var(--blue);animation:pkt 3s var(--ease) infinite}
+@keyframes pkt{from{left:12px;opacity:0}10%{opacity:1}90%{opacity:1}to{left:calc(100% - 20px);opacity:0}}
+.geo-steps{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;font:500 11.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.geo-steps span{padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.14);color:#C9CEDA}
+.geo-steps span:last-child{background:var(--blue);border-color:var(--blue);color:#fff}
+.chat{border-radius:18px;background:#14171E;border:1px solid rgba(255,255,255,.09);padding:22px;display:grid;gap:14px;font-size:15px}
+.chat .q{justify-self:end;max-width:80%;padding:11px 15px;border-radius:14px 14px 4px 14px;background:#2A2F3A}
+.chat .a{display:grid;grid-template-columns:28px 1fr;gap:12px;line-height:1.55;color:#DADEE7}
+.chat .a .av{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#3D7BFF,#0B4DFF);display:grid;place-items:center}
+.chat .a .av svg{width:14px;height:14px}
+.chat mark{background:rgba(61,123,255,.22);color:#fff;padding:1px 5px;border-radius:5px}
+.chat .cf{font:500 11px/1 var(--mono);color:#8E95A6;letter-spacing:.04em}
+.typing::after{content:"▍";color:var(--blue-hi);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
 
-/* work placeholders */
-.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:60px}
-.case{padding:30px;border-radius:24px;border:1px dashed var(--line2);background:rgba(255,255,255,.02);display:flex;flex-direction:column;gap:16px;min-height:300px}
-.case .res{margin-top:auto;font:800 44px/1 var(--display);letter-spacing:-.035em;color:var(--signal)}
+/* ---------- ROI ---------- */
+.roi{background:var(--paper)}
+.roi-g{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:start}
+.roi-l{display:grid;gap:22px}
+.ctrl{display:grid;gap:12px;padding:18px 20px;border-radius:14px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+.ctrl-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.ctrl label{font-weight:600;font-size:15.5px;letter-spacing:-.01em}
+.ctrl output{font:600 16px/1 var(--mono);color:var(--blue)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;cursor:pointer;--p:50%}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--blue) var(--p),#E3E6EC var(--p))}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--blue) var(--p),#E3E6EC var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:#fff;border:2px solid var(--blue);box-shadow:0 4px 12px -2px rgba(11,77,255,.5);transition:transform .2s}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid var(--blue);box-shadow:0 4px 12px -2px rgba(11,77,255,.5)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
+.receipt{position:sticky;top:110px;border-radius:24px;background:var(--ink);color:#fff;padding:clamp(26px,3.4vw,40px);overflow:hidden;box-shadow:0 40px 80px -40px rgba(10,12,16,.7)}
+.receipt::before{content:"";position:absolute;right:-120px;top:-160px;width:420px;height:420px;background:radial-gradient(closest-side,rgba(11,77,255,.45),transparent);pointer-events:none}
+.receipt .k{font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#8E95A6}
+.big-n{position:relative;margin-top:14px;display:flex;align-items:baseline;gap:10px;font-weight:820;font-size:clamp(52px,6.4vw,84px);letter-spacing:-.05em;line-height:1}
+.big-n small{font:500 18px/1 var(--mono);letter-spacing:0;color:#8E95A6}
+.yr{margin-top:12px;color:#B7BDCB;font-size:16px}
+.yr b{color:#fff;font-weight:700}
+.rows{margin:26px 0 0;padding:0;list-style:none;border-top:1px dashed rgba(255,255,255,.16)}
+.rows li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px dashed rgba(255,255,255,.16);font-size:15px;color:#B7BDCB}
+.rows b{font:600 15px/1.3 var(--mono);color:#fff}
+.rows b.up{color:#5BE0A9}
+.cmp{margin-top:24px;display:grid;gap:10px}
+.cmp div{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#8E95A6}
+.cmp i{display:block;height:10px;border-radius:5px;background:#3A404D;transform-origin:left;transition:transform .6s var(--ease)}
+.cmp div:last-child i{background:linear-gradient(90deg,var(--blue),#6C9BFF)}
+.receipt .btn{margin-top:28px;width:100%}
+.disc{margin-top:14px;font:500 11.5px/1.5 var(--mono);color:#8E95A6}
 
-/* faq */
-.faq{margin-top:56px;border-bottom:1px solid var(--line)}
-.q{border-top:1px solid var(--line)}
-.q-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:84px;padding:20px 0;background:transparent;border:0;color:var(--ink);text-align:left;cursor:pointer;font:700 clamp(18px,2vw,23px)/1.3 var(--display);letter-spacing:-.015em}
-.q-btn:hover .plus{border-color:var(--signal);color:var(--signal)}
-.plus{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;color:var(--mute);transition:transform .3s,border-color .2s,color .2s}
-.plus.open{transform:rotate(45deg);border-color:var(--signal);color:var(--signal)}
-.q-a{padding:0 60px 28px 0;max-width:760px;color:var(--mute)}
+/* ---------- approach ---------- */
+.ap-g{display:grid;grid-template-columns:380px 1fr;gap:clamp(40px,6vw,96px);align-items:center}
+.badge{position:relative;border-radius:26px;padding:28px;background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(255,255,255,.6));border:1px solid rgba(255,255,255,.9);box-shadow:0 1px 0 #fff inset,0 50px 80px -40px rgba(10,12,16,.45),0 0 0 1px var(--line);display:grid;gap:22px;transform:rotate(-2.5deg);transition:transform .8s var(--ease)}
+.badge:hover{transform:rotate(0)}
+.badge .hole{justify-self:center;width:54px;height:10px;border-radius:6px;background:var(--bg);box-shadow:inset 0 1px 3px rgba(10,12,16,.2)}
+.badge .top{display:flex;justify-content:space-between;font:600 10.5px/1 var(--mono);letter-spacing:.12em;color:var(--dim)}
+.mono-ring{justify-self:center;width:170px;height:170px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff,#DDE3EE 60%,#C8D1E2);box-shadow:inset 0 -10px 30px rgba(11,77,255,.18),0 20px 40px -20px rgba(11,77,255,.5);position:relative}
+.mono-ring::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:1px dashed rgba(11,77,255,.35);animation:spin 30s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.mono-ring span{font:800 64px/1 var(--sans);letter-spacing:-.06em;background:linear-gradient(180deg,var(--ink),#3A4256);-webkit-background-clip:text;background-clip:text;color:transparent}
+.badge .who{text-align:center}
+.badge .who b{display:block;font-size:26px;letter-spacing:-.03em;font-weight:800}
+.badge .who span{display:block;margin-top:4px;color:var(--muted);font-size:15px}
+.badge .code{display:flex;justify-content:space-between;align-items:center;padding-top:16px;border-top:1px dashed var(--line-2);font:500 11px/1 var(--mono);color:var(--dim)}
+.barcode{height:26px;width:120px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px,var(--ink) 8px 11px,transparent 11px 12px)}
+.princ{margin:40px 0 0;padding:0;list-style:none;display:grid}
+.princ li{display:grid;grid-template-columns:120px 1fr;gap:24px;padding:24px 0;border-top:1px solid var(--line-2)}
+.princ li:last-child{border-bottom:1px solid var(--line-2)}
+.princ .tag{font:600 11.5px/1.6 var(--mono);letter-spacing:.12em;color:var(--blue)}
+.princ h3{font-size:24px;letter-spacing:-.03em}
+.princ p{margin-top:6px;color:var(--muted);font-size:16px}
 
-/* contact */
-.cta{position:relative;overflow:hidden;padding:72px;border-radius:36px;border:1px solid color-mix(in srgb,var(--signal) 45%,transparent);background:radial-gradient(circle at 15% 0%,color-mix(in srgb,var(--signal) 24%,transparent),transparent 55%),radial-gradient(circle at 100% 100%,color-mix(in srgb,var(--ice) 12%,transparent),transparent 50%),#0C0E19}
-.cta-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:56px;align-items:center}
-.form{display:flex;flex-direction:column;gap:16px}
-.fld{display:flex;flex-direction:column;gap:8px}
-.fld label{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
-.fld input,.fld select{min-height:52px;padding:0 16px;border-radius:14px;border:1px solid var(--line2);background:rgba(7,8,16,.7);color:var(--ink);font:500 16px/1 var(--body)}
-.fld input::placeholder{color:#7A8099}
-.fld input:focus,.fld select:focus{outline:2px solid var(--ice);outline-offset:2px;border-color:transparent}
-.sent{padding:14px 16px;border-radius:14px;border:1px dashed var(--ice);color:var(--ice);font-size:14px;line-height:1.5}
+/* ---------- pricing ---------- */
+.pricing{background:var(--paper)}
+.weeks{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:64px}
+.weeks::before{content:"";position:absolute;left:0;right:0;top:15px;height:2px;background:var(--line-2)}
+.wk{position:relative;padding-right:24px}
+.wk .k{display:inline-flex;align-items:center;gap:10px;height:32px;padding:0 12px;border-radius:999px;background:var(--ink);color:#fff;font:600 11.5px/1 var(--mono);letter-spacing:.1em}
+.wk:first-child .k{background:var(--blue)}
+.wk h3{margin-top:22px;font-size:22px;letter-spacing:-.025em}
+.wk p{margin-top:8px;color:var(--muted);font-size:15px;line-height:1.5}
+.wk .del{margin-top:14px;font:500 11.5px/1.4 var(--mono);letter-spacing:.04em;color:var(--ink);text-transform:uppercase}
+.wk .del::before{content:"→ ";color:var(--blue)}
+.plans{display:grid;grid-template-columns:1fr 1.08fr 1fr;gap:16px;align-items:stretch}
+.plan{display:flex;flex-direction:column;padding:32px;border-radius:24px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+.plan .tag{font:600 11.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.plan h3{margin-top:14px;font-size:26px;letter-spacing:-.03em}
+.plan .price{margin-top:22px;font-weight:820;font-size:46px;letter-spacing:-.05em;line-height:1}
+.plan .pnote{margin-top:8px;color:var(--muted);font-size:14.5px;min-height:44px}
+.plan ul{margin:24px 0 28px;padding:24px 0 0;list-style:none;border-top:1px dashed var(--line-2);display:grid;gap:12px;flex:1}
+.plan li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:15.5px}
+.plan li svg{width:18px;height:18px;margin-top:3px;color:var(--blue)}
+.plan .btn{width:100%}
+.plan.hot{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:0 50px 80px -40px rgba(11,77,255,.55),0 0 0 1px rgba(11,77,255,.3);position:relative;overflow:hidden}
+.plan.hot::before{content:"";position:absolute;inset:auto -40% -60% -40%;height:300px;background:radial-gradient(closest-side,rgba(11,77,255,.4),transparent);pointer-events:none}
+.plan.hot .tag{color:#8FB2FF}
+.plan.hot .pnote{color:#A2A8B8}
+.plan.hot ul{border-color:rgba(255,255,255,.16)}
+.plan.hot li svg{color:#8FB2FF}
 
-/* footer */
-.foot{border-top:1px solid var(--line);padding:64px 0 48px}
-.foot-grid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,.6fr));gap:48px}
-.foot a{display:block;color:var(--mute);text-decoration:none;font-size:15px;padding:6px 0}
-.foot a:hover{color:var(--ink)}
-.foot h4{margin:0 0 10px;font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
-.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line)}
+/* ---------- FAQ ---------- */
+.faq-g{display:grid;grid-template-columns:5fr 7fr;gap:clamp(40px,6vw,96px);align-items:start}
+.faq-g .sec-head{position:sticky;top:120px}
+.qa{border-top:1px solid var(--line-2)}
+.qa:last-child{border-bottom:1px solid var(--line-2)}
+.qa summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;cursor:pointer;font-weight:700;font-size:clamp(18px,1.7vw,21px);letter-spacing:-.02em}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary .pm{flex:none;position:relative;width:34px;height:34px;border-radius:50%;border:1px solid var(--line-2);transition:background-color .3s,border-color .3s,transform .4s var(--ease)}
+.qa summary .pm::before,.qa summary .pm::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;margin:-.75px -6px;background:var(--ink);transition:transform .4s var(--ease),background-color .3s}
+.qa summary .pm::after{transform:rotate(90deg)}
+.qa[open] summary .pm{background:var(--blue);border-color:var(--blue);transform:rotate(180deg)}
+.qa[open] summary .pm::before{background:#fff}
+.qa[open] summary .pm::after{transform:rotate(180deg);background:#fff}
+.qa summary:hover{color:var(--blue)}
+.qa .ans{padding:0 56px 26px 0;color:var(--muted);font-size:16.5px;line-height:1.65}
 
-/* keyframes */
-@keyframes sflRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-@keyframes sflPing{0%,100%{opacity:1}50%{opacity:.35}}
-@keyframes sflPulse{0%{opacity:.8;transform:scale(.85)}100%{opacity:0;transform:scale(1.7)}}
-@keyframes sflMarq{to{transform:translateX(-50%)}}
-@keyframes sflGrow{from{transform:scaleY(.04)}to{transform:scaleY(1)}}
-@keyframes sflWin{0%{opacity:0;top:-3%}8%{opacity:1}90%{opacity:1}100%{opacity:0;top:88%}}
-@keyframes sflL0{0%{opacity:0;top:-3%}10%{opacity:.8}80%{opacity:.8}100%{opacity:0;top:17.3%}}
-@keyframes sflL1{0%{opacity:0;top:-3%}10%{opacity:.8}80%{opacity:.8}100%{opacity:0;top:23.1%}}
-@keyframes sflL2{0%{opacity:0;top:-3%}10%{opacity:.8}80%{opacity:.8}100%{opacity:0;top:28.8%}}
-@keyframes sflL3{0%{opacity:0;top:-3%}10%{opacity:.8}80%{opacity:.8}100%{opacity:0;top:34.6%}}
-@keyframes sflL4{0%{opacity:0;top:-3%}10%{opacity:.8}80%{opacity:.8}100%{opacity:0;top:40.4%}}
-@keyframes sflL5{0%{opacity:0;top:-3%}10%{opacity:.8}80%{opacity:.8}100%{opacity:0;top:46.2%}}
-@keyframes sflL6{0%{opacity:0;top:-3%}10%{opacity:.8}80%{opacity:.8}100%{opacity:0;top:51.9%}}
-@keyframes sflL7{0%{opacity:0;top:-3%}10%{opacity:.8}80%{opacity:.8}100%{opacity:0;top:57.7%}}
+/* ---------- final CTA ---------- */
+.start{text-align:center;overflow:hidden;isolation:isolate}
+.start .guides{-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 75%)}
+.start .guides b:nth-of-type(1){top:30%}.start .guides b:nth-of-type(2){top:70%}
+.mini-funnel{width:220px;margin:0 auto 8px;aspect-ratio:1168/880}
+.mini-funnel img{width:100%;height:100%;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 70%,transparent);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 70%,transparent)}
+.start .h2{max-width:16ch;margin-inline:auto;font-size:clamp(40px,6vw,80px)}
+.form{margin:44px auto 0;max-width:760px;padding:14px;border-radius:24px;background:rgba(255,255,255,.75);border:1px solid #fff;box-shadow:0 0 0 1px var(--line),0 40px 80px -40px rgba(10,12,16,.4);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:grid;gap:10px;text-align:left}
+.f-url{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 20px;border-radius:16px;background:#fff;border:1px solid var(--line-2);transition:border-color .2s,box-shadow .2s}
+.f-url:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-wash)}
+.f-url .pre{font:500 15px/1 var(--mono);color:var(--dim)}
+.f-url input{flex:1;min-width:0;height:56px;border:0;outline:0;background:transparent;font-size:19px;font-weight:500}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fld{display:grid;gap:6px;padding:12px 16px;border-radius:14px;background:#fff;border:1px solid var(--line-2);transition:border-color .2s,box-shadow .2s}
+.fld:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-wash)}
+.fld span{font:600 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.fld input,.fld select{border:0;outline:0;background:transparent;font-size:16px;font-weight:500;padding:0;height:24px}
+.f-msg{padding:12px 16px;border-radius:12px;font-size:15px;background:var(--blue-wash);color:var(--blue-deep)}
+.f-msg.err{background:var(--leak-wash);color:#B42A0C}
+.f-msg[hidden]{display:none}
+.alt{margin-top:22px;color:var(--muted);font-size:15.5px}
+.alt a{color:var(--ink);font-weight:600;border-bottom:1px solid var(--line-2);transition:border-color .2s}
+.alt a:hover{border-color:var(--blue)}
+.hp{position:absolute;left:-9999px}
 
-/* responsive */
-@media (max-width:1020px){
-  .hero-grid,.ba-grid,.calc-grid,.cta-grid,.t-f-in{grid-template-columns:minmax(0,1fr)}
-  .nav-links{display:none}
-  .rail,.weeks{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .rail::before{display:none}
-  .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .t-a,.t-f{grid-column:span 2}.t-b,.t-c,.t-d,.t-e{grid-column:span 1}
-  .tiers,.work{grid-template-columns:minmax(0,1fr)}
-  .manifesto{grid-template-columns:minmax(0,1fr)}
-  .pr,.pr + .pr{padding:28px 0;border-left:0;border-top:1px solid var(--line)}
-  .leaks{grid-template-columns:minmax(0,1fr)}
-  .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .foot-grid > :first-child{grid-column:span 2}
-  .cta{padding:44px 28px}
-  .band-lead{display:none}
+/* ---------- footer ---------- */
+.foot{background:var(--ink);color:#fff;padding:80px 0 0;overflow:hidden}
+.foot-g{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:40px}
+.foot .logo .nm span{color:#8E95A6}
+.foot p{margin-top:16px;color:#8E95A6;max-width:34ch;font-size:15.5px}
+.foot .fh{margin:0;font:600 11.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#8E95A6}
+.foot ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.foot ul a{color:#C9CEDA;transition:color .2s}.foot ul a:hover{color:#fff}
+.wordmark{margin-top:72px;font-weight:900;font-size:clamp(40px,9.3vw,136px);letter-spacing:-.06em;line-height:.8;text-align:center;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.16);white-space:nowrap;user-select:none;transform:translateY(12%)}
+.foot-b{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px 0;border-top:1px solid rgba(255,255,255,.1);font:500 12px/1.4 var(--mono);color:#8E95A6;position:relative;z-index:1;background:var(--ink)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .links{display:none}
+  .burger{display:inline-flex}
+  .nav-cta .call{display:none}
+  .mmenu{display:grid;gap:4px;overflow:hidden;max-height:0;transition:max-height .5s var(--ease),padding .4s;padding:0 24px;background:rgba(236,239,243,.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+  .nav.open{background:rgba(236,239,243,.96);border-bottom-color:var(--line)}
+  .nav.open .mmenu{max-height:520px;padding:8px 24px 24px}
+  .mmenu a{padding:14px 4px;font-size:20px;font-weight:700;letter-spacing:-.02em;border-bottom:1px solid var(--line)}
+  .mmenu .btn{margin-top:14px}
+}
+@media (max-width:980px){
+  .co{display:none}
+  .co-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:520px;margin:6px auto 0;padding:0 24px;list-style:none;font:500 11.5px/1.3 var(--mono);letter-spacing:.05em;text-transform:uppercase;text-align:left}
+  .co-list li{padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.6);border:1px solid var(--line)}
+  .co-list b{font-weight:500;color:var(--dim);margin-right:6px}
+  .leaks-g,.faq-g,.roi-g,.ap-g{grid-template-columns:1fr}
+  .leaks-l,.faq-g .sec-head,.receipt{position:static}
+  .move-g{grid-template-columns:1fr 1fr}
+  .rail{display:none}
+  .demo{grid-template-columns:1fr}
+  .bento{grid-template-columns:1fr 1fr}
+  .t-a,.t-f{grid-column:span 2;grid-template-columns:1fr}
+  .t-b,.t-c,.t-d,.t-e{grid-column:span 1}
+  .plans{grid-template-columns:1fr;max-width:520px;margin-inline:auto}
+  .weeks{grid-template-columns:1fr 1fr;row-gap:36px}
+  .weeks::before{display:none}
+  .ap-g{justify-items:center}.ap-g>div:last-child{justify-self:stretch}
+  .badge{width:min(380px,100%)}
+  .foot-g{grid-template-columns:1fr 1fr}.foot-g>div:first-child{grid-column:1/-1}
 }
 @media (max-width:640px){
-  .sec{padding:84px 0}
-  .wrap{padding:0 18px}
-  .hero{padding:48px 0 64px}
-  .rail,.weeks,.bento{grid-template-columns:minmax(0,1fr)}
+  body{font-size:16px}
+  .wrap{width:calc(100% - 36px)}
+  .nav-in{height:66px}
+  .nav-cta .btn{height:40px;padding:0 14px;font-size:14px}
+  .logo{font-size:17px}
+  .hero{padding-top:112px}
+  .pill{font-size:11.5px;padding:9px 14px;gap:9px;letter-spacing:.06em}
+  .hero .ctas{flex-direction:column;align-items:stretch;padding:0 6px}
+  .hero .ctas .btn{width:100%}
+  .trust{font-size:13px;gap:4px 10px}
+  .trust span+span::before{display:none}
+  .trust span{padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.55);border:1px solid var(--line)}
+  .chan-in{justify-content:flex-start}.chan .sep{display:none}
+  .chan ul{gap:6px 20px;font-size:16px}
+  .leak{grid-template-columns:1fr;padding:22px}
+  .viz{height:120px}
+  .move-g,.bento{grid-template-columns:1fr}
   .t-a,.t-b,.t-c,.t-d,.t-e,.t-f{grid-column:span 1}
-  .m-widget{grid-template-columns:minmax(0,1fr)}
-  .m-go{justify-content:center;min-height:48px}
-  .panel{padding:24px}
-  .q-a{padding-right:0}
-  .leak{grid-template-columns:minmax(0,1fr)}
-  .foot-grid{grid-template-columns:minmax(0,1fr)}
-  .foot-grid > :first-child{grid-column:span 1}
-  .btn{width:100%}
+  .tile{padding:24px;min-height:0}
+  .screen{height:560px}
+  .ma{grid-template-columns:1fr;grid-template-rows:auto 150px}
+  .ma-r{order:-1}
+  .mb-btns{grid-template-columns:1fr 1fr}
+  .seg button{padding:0 20px}
+  .princ li{grid-template-columns:1fr;gap:8px}
+  .weeks{grid-template-columns:1fr}
+  .f-row{grid-template-columns:1fr}
+  .f-url{flex-wrap:wrap;padding:6px}
+  .f-url .pre{display:none}
+  .f-url input{padding:0 12px;height:52px;font-size:17px}
+  .f-url .btn{width:100%}
+  .qa .ans{padding-right:0}
+  .foot-g{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){
-  *{animation:none !important;transition:none !important}
-  .sfl-p{display:none}
-  .rise,.bars i{opacity:1}
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .p,.beam{display:none}
+  [data-r]{opacity:1;transform:none}
 }
-
-html{scroll-behavior:smooth}
-section[id]{scroll-margin-top:72px}
-[hidden]{display:none !important}
-.skip{position:absolute;left:12px;top:-60px;z-index:100;padding:12px 18px;border-radius:10px;background:#FF5A36;color:#0A0B12;font:600 15px/1 var(--body);text-decoration:none}
-.skip:focus{top:12px;color:#0A0B12}
-.q-h{margin:0;font:inherit}
-.form-note{font:500 13px/1.5 var(--mono);color:var(--dim)}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <script type="application/ld+json">
 [
@@ -387,757 +627,618 @@ section[id]{scroll-margin-top:72px}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="page">
-  <div class="gridbg"></div>
-  <div class="glow1"></div>
-  <div class="glow2"></div>
-  <div class="glow3"></div>
 
-  <div class="layer">
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top" aria-label="SignalFunnelLabs home">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M4 9.5a17 17 0 0 1 24 0" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M8.2 14a11 11 0 0 1 15.6 0" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M12.4 18.4a5 5 0 0 1 7.2 0" stroke="#0B4DFF" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="25" r="2.8" stroke="currentColor" stroke-width="2.2"/></svg>
+      <span class="nm">SignalFunnel<span>Labs</span></span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#leaks">The Leaks</a>
+      <a href="#moves">The 4 Moves</a>
+      <a href="#roi">ROI Calculator<span class="new">NEW</span></a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-p btn-sm" href="#start">Get Free Teardown</a>
+      <a class="call" href="#start">Book Call</a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><span></span></button>
+    </div>
+  </div>
+  <div class="mmenu" id="mmenu">
+    <a href="#leaks">The Leaks</a>
+    <a href="#moves">The 4 Moves</a>
+    <a href="#roi">ROI Calculator <span class="new">NEW</span></a>
+    <a href="#capabilities">Capabilities</a>
+    <a href="#pricing">Pricing</a>
+    <a class="btn btn-p" href="#start">Get Free Teardown</a>
+  </div>
+</header>
 
-    <!-- NAV -->
-    <header class="nav">
-      <div class="wrap nav-in">
-        <a class="brand" href="#top" aria-label="SignalFunnelLabs home">
-          <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M4 6h22l-8.5 10v8l-5 2.5V16z" stroke="#FF5A36" stroke-width="2" stroke-linejoin="round"/><circle cx="15" cy="2.8" r="2" fill="#8FD3FF"/></svg>
-          <span>SignalFunnel<span class="labs">Labs</span></span>
-        </a>
-        <nav class="nav-links" aria-label="Primary">
-          <a class="navlink" href="#problem">Problem</a>
-          <a class="navlink" href="#system">System</a>
-          <a class="navlink" href="#services">Services</a>
-          <a class="navlink" href="#calculator">Calculator</a>
-          <a class="navlink" href="#sprint">Sprint</a>
-          <a class="navlink" href="#faq">FAQ</a>
-        </nav>
-        <a class="btn btn-primary btn-sm" href="#contact">Get a teardown</a>
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="guides" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><b></b><b></b><b></b></div>
+  <div class="wrap">
+    <div class="pill ld" style="--t:0ms"><span class="dot"></span>Prototype first · 30-day revenue sprint</div>
+    <h1><span class="w ld" style="--t:90ms">Prototype</span> <span class="w ld" style="--t:160ms">before</span> <span class="w ld" style="--t:230ms">you</span> <span class="w ld" style="--t:300ms">commit.</span></h1>
+    <p class="sub ld" style="--t:380ms">We build the high-converting landing pages, funnels and booking flows that turn ad clicks into customers, and put a live working prototype in your hands before you pay a dime.</p>
+    <div class="ctas ld" style="--t:460ms">
+      <a class="btn btn-p" href="#start">Get Free Post-Click Teardown <svg class="arr" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn btn-g" href="#moves"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6 4.5v11l9-5.5-9-5.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg> See How It Works</a>
+    </div>
+    <div class="trust ld" style="--t:540ms"><span>100% free</span><span>15-minute video walkthrough</span><span>No obligation</span></div>
+  </div>
+
+  <div class="stage">
+    <div class="fbox ld-img">
+      <picture>
+        <source type="image/avif" srcset="assets/img/funnel-720.avif 720w, assets/img/funnel-1168.avif 1168w" sizes="(max-width: 760px) 86vw, 620px">
+        <source type="image/webp" srcset="assets/img/funnel-720.webp 720w, assets/img/funnel-1168.webp 1168w" sizes="(max-width: 760px) 86vw, 620px">
+        <img src="assets/img/funnel-1168.webp" width="1168" height="880" alt="A clear glass funnel with a beam of blue light running down its centre" fetchpriority="high" decoding="async">
+      </picture>
+      <div class="beam" aria-hidden="true"></div>
+      <div aria-hidden="true">
+        <span class="p" style="--x:-30cqw;--d:0s"></span><span class="p" style="--x:24cqw;--d:.3s"></span>
+        <span class="p" style="--x:-12cqw;--d:.6s"></span><span class="p" style="--x:31cqw;--d:.9s"></span>
+        <span class="p" style="--x:-22cqw;--d:1.2s"></span><span class="p" style="--x:8cqw;--d:1.5s"></span>
+        <span class="p" style="--x:-33cqw;--d:1.8s"></span><span class="p" style="--x:17cqw;--d:2.1s"></span>
+        <span class="p" style="--x:-6cqw;--d:2.4s"></span><span class="p" style="--x:28cqw;--d:2.7s"></span>
+        <span class="p" style="--x:-18cqw;--d:3s"></span><span class="p" style="--x:12cqw;--d:3.3s"></span>
       </div>
-    </header>
+      <div class="co l c1" style="--t:1.5s"><span><span class="n">01 /</span> Ad traffic ingest</span><i></i></div>
+      <div class="co r c2" style="--t:1.75s"><i></i><span><span class="n">02 /</span> Friction reduction</span></div>
+      <div class="co l c3" style="--t:2s"><span><span class="n">03 /</span> Signal convergence</span><i></i></div>
+      <div class="co r c4" style="--t:2.25s"><i></i><span><span class="n">04 /</span> Revenue output</span></div>
+    </div>
+    <ul class="co-list" aria-label="The four stages">
+      <li><b>01</b>Ad traffic ingest</li><li><b>02</b>Friction reduction</li>
+      <li><b>03</b>Signal convergence</li><li><b>04</b>Revenue output</li>
+    </ul>
+  </div>
+</section>
 
-    <main id="main">
+<!-- ============ CHANNELS ============ -->
+<section class="chan" aria-label="Traffic sources we build for">
+  <div class="wrap chan-in">
+    <div class="cg"><span class="lbl">Built for paid traffic from</span>
+    <ul><li>Google Ads</li><li>Meta</li><li>TikTok</li><li>LinkedIn</li><li>Microsoft Ads</li></ul></div>
+    <span class="sep" aria-hidden="true"></span>
+    <div class="cg"><span class="lbl">And AI answers from</span>
+    <ul class="ai"><li>ChatGPT</li><li>Gemini</li><li>Perplexity</li></ul></div>
+  </div>
+</section>
 
-    <!-- HERO -->
-    <section class="hero" id="top">
-      <div class="wrap hero-grid">
-        <div>
-          <div class="eyebrow rise" style="animation-delay:.05s"><span class="dot"></span>Post-click ad revenue systems</div>
-          <h1 class="h1 rise" style="animation-delay:.15s">The click is the cheap part. <span class="sig">The page after it makes the money.</span></h1>
-          <p class="lede rise" style="animation-delay:.3s">You already paid for the traffic. SignalFunnelLabs builds the landing pages, funnels and booking flows that turn those clicks into customers, and shows you a live prototype of your page before you commit.</p>
-          <div class="rise" style="display:flex;flex-wrap:wrap;gap:14px;margin-top:40px;animation-delay:.45s">
-            <a class="btn btn-primary" href="#contact">Get my free post-click teardown</a>
-            <a class="btn btn-ghost" href="#system">See how the system works</a>
-          </div>
-          <div class="chips rise" style="animation-delay:.6s">
-            <span class="chip"><i></i>Prototype first</span>
-            <span class="chip"><i></i>30-day revenue sprint</span>
-            <span class="chip"><i></i>CRO + GEO under one roof</span>
-          </div>
-        </div>
-
-        <div class="vis rise" style="animation-delay:.35s" role="img" aria-label="Animation: many ad clicks fall into a funnel, most stop at the walls, a few pass through to revenue">
-          <svg viewBox="0 0 400 520" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M20 10 L150 330 L150 440 M380 10 L250 330 L250 440" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
-            <path d="M20 10 L380 10" fill="none" stroke="rgba(143,211,255,.5)" stroke-width="1.5" stroke-dasharray="4 6" vector-effect="non-scaling-stroke"/>
-            <path d="M20 10 L150 330 L150 440 L250 440 L250 330 L380 10 Z" fill="rgba(255,255,255,.025)" stroke="none"/>
-          </svg>
-          <div id="particles" style="position:absolute;inset:0" aria-hidden="true"></div>
-          <div class="vlabel" style="top:-26px;left:0"><b>Ad clicks</b>Paid for, every one</div>
-          <div class="vlabel" style="top:40%;right:-4px;text-align:right"><b>Your landing page</b>Where most clicks stall</div>
-          <div class="vlabel" style="top:67%;left:66%"><b>Post-click system</b></div>
-          <div class="vlabel" style="top:97%;left:0;right:0;text-align:center;margin-top:10px"><b>Revenue</b></div>
-          <div class="node" aria-hidden="true">$</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- BAND -->
-    <div class="band">
-      <div class="wrap" style="padding:0">
-        <div class="band-in">
-          <div class="band-lead">Built for<br>paid traffic</div>
-          <div class="marq-mask">
-            <div class="marq" id="marq" aria-hidden="true">
-              
-            </div>
-          </div>
-        </div>
+<!-- ============ LEAKS ============ -->
+<section class="sec leaks" id="leaks">
+  <div class="wrap leaks-g">
+    <div class="leaks-l" data-r>
+      <span class="eyebrow"><b>01 /</b> The leaks</span>
+      <h2 class="h2">The click is the cheap part. The page after it <em class="s">makes the money.</em></h2>
+      <p class="lede">Your ad did its job. Ad platforms get a visitor to your door. What they see in the next few seconds decides whether that spend becomes revenue or a line on a report. These are the four places it usually goes wrong.</p>
+      <div class="meter" aria-hidden="true">
+        <div class="meter-top"><span>Leak scan</span><b id="leakCount">0 / 4 found</b></div>
+        <div class="meter-bar" id="leakBar"><i></i><i></i><i></i><i></i></div>
       </div>
     </div>
-
-    <!-- PROBLEM -->
-    <section class="sec" id="problem">
-      <div class="wrap">
-        <div class="eyebrow">01 / The leak</div>
-        <h2 class="h2">Your ad did its job. The page after it is where the money leaks.</h2>
-        <p class="lede">Ad platforms get a visitor to your door. What the visitor sees in the next few seconds decides whether that spend becomes revenue or a line on a report. These are the four places it usually goes wrong.</p>
-
-        <div class="leaks">
-          <div class="leak">
-            <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/></svg></div>
-            <div>
-              <div class="no">LEAK 01</div>
-              <h3 class="h3">A first screen that loads slowly on a phone</h3>
-              <p>Most paid clicks arrive on mobile. If the page is still painting, the visitor is already back on the results page, and you paid for the visit anyway.</p>
-            </div>
-          </div>
-          <div class="leak">
-            <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M4 7l3-3M4 7l3 3"/><path d="M20 17H10m10 0l-3-3m3 3l-3 3"/></svg></div>
-            <div>
-              <div class="no">LEAK 02</div>
-              <h3 class="h3">An ad that promises one thing and a page that opens with another</h3>
-              <p>The visitor clicked for a specific offer. A generic homepage makes them hunt for it, and most will not.</p>
-            </div>
-          </div>
-          <div class="leak">
-            <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></div>
-            <div>
-              <div class="no">LEAK 03</div>
-              <h3 class="h3">Too many doors and no obvious winner</h3>
-              <p>A full navigation bar, five competing buttons and a popup. Every extra choice gives the visitor a reason not to take the one that earns.</p>
-            </div>
-          </div>
-          <div class="leak">
-            <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h13"/><path d="M16 6v12"/><path d="M20 9v6"/></svg></div>
-            <div>
-              <div class="no">LEAK 04</div>
-              <h3 class="h3">A last step that does not close the sale</h3>
-              <p>Contact forms that go nowhere, booking flows that dead-end, checkouts that ask for too much too early. The interest was there. The path was not.</p>
-            </div>
-          </div>
+    <div class="leak-list">
+      <article class="leak" data-r data-leak>
+        <div>
+          <span class="tag">LEAK 01</span>
+          <h3>A first screen that loads slowly on a phone</h3>
+          <p>Most paid clicks arrive on mobile. If the page is still painting, the visitor is already back on the results page, and you paid for the visit anyway.</p>
         </div>
-      </div>
-    </section>
-
-    <!-- SYSTEM -->
-    <section class="sec" id="system" style="padding-top:40px">
-      <div class="wrap">
-        <div class="eyebrow">02 / The system</div>
-        <h2 class="h2">A post-click revenue system, built in four moves.</h2>
-        <p class="lede">Each move has one job and one thing you can hold at the end of it. No mystery retainer, no deck full of recommendations nobody builds.</p>
-
-        <div class="rail">
-          <div class="step">
-            <span class="pin"></span>
-            <div class="n">MOVE 01</div>
-            <h3 class="h3">Read the signal</h3>
-            <p>We trace the full path from ad to payment: speed, message match, tracking and the exact steps where visitors drop off.</p>
-            <span class="out">You get: a teardown</span>
-          </div>
-          <div class="step">
-            <span class="pin"></span>
-            <div class="n">MOVE 02</div>
-            <h3 class="h3">Rebuild the path</h3>
-            <p>One focused page per ad promise. One offer, one action, proof beside the decision, fast on a phone.</p>
-            <span class="out">You get: a live prototype</span>
-          </div>
-          <div class="step">
-            <span class="pin"></span>
-            <div class="n">MOVE 03</div>
-            <h3 class="h3">Close the gap</h3>
-            <p>Booking, quote and checkout flows that finish the sale, with follow-up that catches the visitors who hesitate.</p>
-            <span class="out">You get: a flow that closes</span>
-          </div>
-          <div class="step">
-            <span class="pin"></span>
-            <div class="n">MOVE 04</div>
-            <h3 class="h3">Compound it</h3>
-            <p>We test what moves revenue, keep what wins and report in dollars. Every cycle makes the system sharper.</p>
-            <span class="out">You get: a revenue report</span>
-          </div>
+        <div class="viz" aria-hidden="true">
+          <span class="read">LCP 4.8s</span>
+          <div class="phone"><div class="pb"></div><div class="sk b"></div><div class="sk"></div><div class="sk" style="width:70%"></div></div>
         </div>
-      </div>
-    </section>
-
-    <!-- BEFORE / AFTER -->
-    <section class="sec" id="see-it">
-      <div class="wrap">
-        <div class="eyebrow">03 / See it</div>
-        <h2 class="h2">Same ad click. Two very different next seconds.</h2>
-        <p class="lede">Flip between a typical landing page and one built as a post-click system. This is an illustrative example. Your teardown uses your real pages.</p>
-
-        <div style="margin-top:36px">
-          <div class="toggle" role="group" aria-label="Choose a version of the page">
-            <button class="tg on" id="tgBefore" type="button" aria-pressed="true">Before</button>
-            <button class="tg" id="tgAfter" type="button" aria-pressed="false">After</button>
-          </div>
+      </article>
+      <article class="leak" data-r data-leak>
+        <div>
+          <span class="tag">LEAK 02</span>
+          <h3>An ad that promises one thing and a page that opens with another</h3>
+          <p>The visitor clicked for a specific offer. A generic homepage makes them hunt for it, and most will not.</p>
         </div>
-
-        <div class="ba-grid">
-          <div class="browser">
-            <div class="bar"><i></i><i></i><i></i><span class="url">yourbrand.com/landing</span></div>
-
-            <div data-state="before">
-              <div class="mockbody">
-                <div class="m-nav"><span class="lg"></span><span class="it"></span><span class="it"></span><span class="it"></span><span class="it"></span><span class="it"></span><span class="it"></span></div>
-                <div class="m-pop">Sign up for our newsletter and get 10% off your first order!</div>
-                <div class="m-h-old">Welcome to our website</div>
-                <div style="display:flex;flex-direction:column;gap:8px"><span class="m-line" style="width:92%"></span><span class="m-line" style="width:78%"></span><span class="m-line" style="width:84%"></span></div>
-                <div class="m-btns"><span class="m-btn-old">Learn more</span><span class="m-btn-old">Contact us</span><span class="m-btn-old">Read more</span><span class="m-btn-old">Get started</span></div>
-                <div class="m-tiles"><div></div><div></div><div></div></div>
-              </div>
-            </div>
-
-            <div data-state="after" hidden>
-              <div class="mockbody">
-                <div class="m-nav" style="justify-content:space-between"><span class="lg" style="background:#FF5A36"></span><span style="font:600 13px/1 var(--body);color:#A0A6BA">Check dates</span></div>
-                <div style="display:flex;flex-direction:column;gap:14px;margin-top:10px">
-                  <div class="m-eyebrow">Private-pool villa &middot; sleeps 8</div>
-                  <div class="m-h-new">The villa from your ad. <em>Book it direct.</em></div>
-                  <p style="color:#A0A6BA;font-size:15px;max-width:440px">Pick your dates and see the direct rate. No platform fee, no account to create.</p>
-                </div>
-                <div class="m-widget">
-                  <div class="m-field">Check in<b>Choose date</b></div>
-                  <div class="m-field">Check out<b>Choose date</b></div>
-                  <span class="m-go">Check availability</span>
-                </div>
-                <div class="m-proof"><span><b>&#9733;&#9733;&#9733;&#9733;&#9733;</b> guest reviews</span><span><b>Best direct rate</b></span><span><b>Reply in minutes</b></span></div>
-                <div class="m-tiles"><div style="background:linear-gradient(135deg,#3A1D18,#141828)"></div><div style="background:linear-gradient(135deg,#1C2A3A,#141828)"></div><div style="background:linear-gradient(135deg,#2A2230,#141828)"></div></div>
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <div data-state="before">
-              <div class="notes" style="margin-top:0">
-                <div class="note bad"><span class="k">1</span><div><b>It opens with a greeting</b><span>The visitor clicked for an offer and gets a welcome message instead.</span></div></div>
-                <div class="note bad"><span class="k">2</span><div><b>Four buttons, no winner</b><span>Everything is equally loud, so nothing is clearly the next step.</span></div></div>
-                <div class="note bad"><span class="k">3</span><div><b>A popup in the way</b><span>A discount ask lands before the visitor has seen a single reason to stay.</span></div></div>
-              </div>
-            </div>
-            <div data-state="after" hidden>
-              <div class="notes" style="margin-top:0">
-                <div class="note"><span class="k">1</span><div><b>It repeats the ad's promise</b><span>The headline matches what the visitor clicked, so there is nothing to decode.</span></div></div>
-                <div class="note"><span class="k">2</span><div><b>One action, where the eye lands</b><span>The booking widget sits in the first screen with a single clear button.</span></div></div>
-                <div class="note"><span class="k">3</span><div><b>Proof beside the decision</b><span>Reviews and rate guarantees sit right under the button, where doubt shows up.</span></div></div>
-              </div>
-            </div>
-          </div>
+        <div class="viz" aria-hidden="true">
+          <div class="mm"><div class="card"><small>THE AD</small><b>Private villa. Book direct, save 15%.</b></div><span class="ne">≠</span><div class="card"><small>THE PAGE</small><b>Welcome to our website!</b></div></div>
         </div>
-      </div>
-    </section>
-
-    <!-- SERVICES -->
-    <section class="sec" id="services">
-      <div class="wrap">
-        <div class="eyebrow">04 / What we build</div>
-        <h2 class="h2">Everything between the click and the cash.</h2>
-        <p class="lede">Six capabilities, one goal: more revenue from the traffic you already buy.</p>
-
-        <div class="bento">
-          <div class="tile t-a">
-            <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7v6l-4 2v-8z"/></svg></div>
-            <h3 class="h3">Conversion architecture</h3>
-            <p>Funnel strategy and page structure designed around one number: revenue per click. Every section earns its place or goes.</p>
-            <div class="bars" aria-hidden="true">
-              <i style="height:22%;animation-delay:.0s"></i><i style="height:30%;animation-delay:.05s"></i><i style="height:26%;animation-delay:.1s"></i><i style="height:38%;animation-delay:.15s"></i><i style="height:44%;animation-delay:.2s"></i><i style="height:41%;animation-delay:.25s"></i><i style="height:55%;animation-delay:.3s"></i><i style="height:62%;animation-delay:.35s"></i><i style="height:60%;animation-delay:.4s"></i><i style="height:74%;animation-delay:.45s"></i><i style="height:82%;animation-delay:.5s"></i><i style="height:96%;animation-delay:.55s"></i>
-            </div>
-            <div class="tiny" style="margin-top:12px">Illustrative: revenue per click, cycle after cycle</div>
-          </div>
-
-          <div class="tile t-b">
-            <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/></svg></div>
-            <h3 class="h3">Post-click landing pages</h3>
-            <p>Fast pages matched to each campaign, built in a stack your team can edit without calling a developer.</p>
-          </div>
-
-          <div class="tile t-c">
-            <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></div>
-            <h3 class="h3">Booking and checkout flows</h3>
-            <p>Direct-booking, quote and cart flows that remove every step between yes and paid.</p>
-          </div>
-
-          <div class="tile t-d">
-            <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></div>
-            <h3 class="h3">Speed and Core Web Vitals</h3>
-            <p>Mobile performance work measured before and after, so the gain is on the record.</p>
-          </div>
-
-          <div class="tile t-e">
-            <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></div>
-            <h3 class="h3">Tracking and attribution</h3>
-            <p>Clean events from click to cash, so every dollar of ad spend has a result next to it.</p>
-          </div>
-
-          <div class="tile t-f">
-            <div class="t-f-in">
-              <div>
-                <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></div>
-                <h3 class="h3">GEO: be the answer AI gives</h3>
-                <p>People now ask ChatGPT, Gemini and Perplexity who to book or buy from. Generative engine optimization structures your site so those answer engines can read it, trust it and name you.</p>
-                <div class="pipe" style="margin-top:22px"><span>Structure</span><em>&rarr;</em><span>Entities</span><em>&rarr;</em><span>Citations</span><em>&rarr;</em><span>Recommended</span></div>
-              </div>
-              <div class="chat" aria-label="Illustrative example of an AI answer">
-                <div class="bub q">Best private villa with direct booking?</div>
-                <div class="bub a">Based on clear pricing, reviews and booking details, <b>yourbrand.com</b> is a strong direct option.</div>
-                <div class="tiny">Illustrative example of an AI answer</div>
-              </div>
-            </div>
-          </div>
+      </article>
+      <article class="leak" data-r data-leak>
+        <div>
+          <span class="tag">LEAK 03</span>
+          <h3>Too many doors and no obvious winner</h3>
+          <p>A full navigation bar, five competing buttons and a popup. Every extra choice gives the visitor a reason not to take the one that earns.</p>
         </div>
-      </div>
-    </section>
-
-    <!-- CALCULATOR -->
-    <section class="sec" id="calculator">
-      <div class="wrap">
-        <div class="eyebrow">05 / Do the math</div>
-        <h2 class="h2">What is a better post-click page worth to you?</h2>
-        <p class="lede">Enter your own numbers and choose the lift you want to test. The result is plain arithmetic on your inputs. It is a way to size the opportunity, not a promise.</p>
-
-        <div class="calc-grid">
-          <div class="panel">
-            <div class="ctl">
-              <div class="ctl-top"><label for="spend">Monthly ad spend</label><output for="spend"><span data-o="spendTxt">$8,000</span></output></div>
-              <input id="spend" type="range" min="500" max="100000" step="500" value="8000">
-            </div>
-            <div class="ctl">
-              <div class="ctl-top"><label for="cpc">Cost per click</label><output for="cpc"><span data-o="cpcTxt">$1.50</span></output></div>
-              <input id="cpc" type="range" min="0.2" max="10" step="0.05" value="1.5">
-            </div>
-            <div class="ctl">
-              <div class="ctl-top"><label for="cr">Current conversion rate</label><output for="cr"><span data-o="crTxt">1.8%</span></output></div>
-              <input id="cr" type="range" min="0.2" max="10" step="0.1" value="1.8">
-            </div>
-            <div class="ctl">
-              <div class="ctl-top"><label for="aov">Average order or booking value</label><output for="aov"><span data-o="aovTxt">$450</span></output></div>
-              <input id="aov" type="range" min="50" max="10000" step="50" value="450">
-            </div>
-            <div class="ctl">
-              <div class="ctl-top"><label for="lift">Conversion lift you want to test</label><output for="lift"><span data-o="liftTxt">+30%</span></output></div>
-              <input id="lift" type="range" min="5" max="100" step="5" value="30">
-            </div>
-          </div>
-
-          <div class="panel out-panel">
-            <div class="eyebrow">Added revenue each month</div>
-            <div class="big" aria-live="polite"><span data-o="extraTxt">$12,960</span><small> / mo</small></div>
-            <p style="margin-top:14px;color:var(--mute)">About <b style="color:var(--ink)"><span data-o="yearTxt">$155,520</span></b> a year, from the same ad spend.</p>
-            <div class="rows">
-              <div class="rw"><span>Paid clicks per month</span><b><span data-o="clicksTxt">5,333</span></b></div>
-              <div class="rw"><span>Customers per month today</span><b><span data-o="custNowTxt">96.0</span></b></div>
-              <div class="rw"><span>Customers per month after the lift</span><b><span data-o="custNewTxt">124.8</span></b></div>
-              <div class="rw"><span>Cost per customer today</span><b><span data-o="cpaNowTxt">$83</span></b></div>
-              <div class="rw"><span>Cost per customer after the lift</span><b><span data-o="cpaNewTxt">$64</span></b></div>
-            </div>
-            <div style="margin-top:30px"><a class="btn btn-primary" href="#contact">Find out what is realistic for me</a></div>
-          </div>
+        <div class="viz" aria-hidden="true">
+          <div class="doors"><span></span><span></span><span></span><span></span><span></span><span></span>
+            <svg class="cursor" viewBox="0 0 14 14"><path d="M1 1l11 5-5 1.5L5.5 13z" fill="#0A0C10" stroke="#fff" stroke-width="1"/></svg></div>
         </div>
-      </div>
-    </section>
-
-    <!-- MANIFESTO -->
-    <section class="sec" id="about" style="padding-top:40px">
-      <div class="wrap">
-        <div class="eyebrow">06 / How we work</div>
-        <h2 class="h2">Most agencies sell you a website. We sell the revenue it is supposed to make.</h2>
-        <p class="lede">SignalFunnelLabs is a conversion lab run by Arjun Pawar, a CRO and GEO specialist. Every project is judged by sales, not by how the page looks in a screenshot.</p>
-
-        <div class="manifesto">
-          <div class="pr">
-            <div class="n">PRINCIPLE 01</div>
-            <h3 class="h3">Revenue first</h3>
-            <p>If a change does not make or protect money, it does not ship. Design, speed and copy are tools for that one outcome.</p>
-          </div>
-          <div class="pr">
-            <div class="n">PRINCIPLE 02</div>
-            <h3 class="h3">Prototype before you commit</h3>
-            <p>You see a working version of your new page first. The conversation starts from something real instead of a proposal.</p>
-          </div>
-          <div class="pr">
-            <div class="n">PRINCIPLE 03</div>
-            <h3 class="h3">Reported in dollars</h3>
-            <p>Dashboards full of vanity metrics help nobody. You get results in revenue terms, in plain language.</p>
-          </div>
+      </article>
+      <article class="leak" data-r data-leak>
+        <div>
+          <span class="tag">LEAK 04</span>
+          <h3>A last step that does not close the sale</h3>
+          <p>Contact forms that go nowhere, booking flows that dead-end, checkouts that ask for too much too early. The interest was there. The path was not.</p>
         </div>
-      </div>
-    </section>
-
-    <!-- SPRINT + TIERS -->
-    <section class="sec" id="sprint">
-      <div class="wrap">
-        <div class="eyebrow">07 / The 30-day revenue sprint</div>
-        <h2 class="h2">From first call to live pages in one month.</h2>
-        <p class="lede">The sprint is the core offer: a tight, four-week build that ships a new post-click path and measures it against your real traffic.</p>
-
-        <div class="weeks">
-          <div class="wk">
-            <div class="w">WEEK 1</div>
-            <h3 class="h3">Teardown and prototype</h3>
-            <p>We trace your ad-to-payment path and put a live prototype of the new page in front of you.</p>
-            <div class="out">Deliverable: teardown + prototype</div>
-          </div>
-          <div class="wk">
-            <div class="w">WEEK 2</div>
-            <h3 class="h3">Build the path</h3>
-            <p>Landing pages, offer and flow are built and wired into your analytics.</p>
-            <div class="out">Deliverable: pages ready to launch</div>
-          </div>
-          <div class="wk">
-            <div class="w">WEEK 3</div>
-            <h3 class="h3">Launch and watch</h3>
-            <p>New pages go live against your real traffic, with tracking from click to cash.</p>
-            <div class="out">Deliverable: live pages + tracking</div>
-          </div>
-          <div class="wk">
-            <div class="w">WEEK 4</div>
-            <h3 class="h3">Measure and plan</h3>
-            <p>We read the results in revenue terms and map the next round of tests.</p>
-            <div class="out">Deliverable: results report + roadmap</div>
-          </div>
+        <div class="viz" aria-hidden="true">
+          <div class="dead"><span></span><span></span><span></span><em>SUBMIT</em></div>
+          <span class="stamp">DEAD END</span>
         </div>
-
-        <div class="tiers">
-          <div class="tier">
-            <div class="tag">Start here</div>
-            <h3 class="h3">Post-click teardown</h3>
-            <div class="price">Free</div>
-            <ul>
-              <li>Review of your click-to-cash path</li>
-              <li>Mobile speed check</li>
-              <li>Live prototype of one page</li>
-            </ul>
-            <a class="btn btn-ghost" href="#contact">Request a teardown</a>
-          </div>
-          <div class="tier core">
-            <div class="tag">Core offer</div>
-            <h3 class="h3">30-day revenue sprint</h3>
-            <!-- <div class="price"><span class="ph">[YOUR PRICE]</span></div> -->
-            <ul>
-              <li>Everything in the teardown</li>
-              <li>New landing pages and flow, built and launched</li>
-              <li>Tracking from click to cash</li>
-              <li>Results report in revenue terms</li>
-            </ul>
-            <a class="btn btn-primary" href="#contact">Start a sprint</a>
-          </div>
-          <div class="tier">
-            <div class="tag">Ongoing</div>
-            <h3 class="h3">Revenue partner</h3>
-            <!-- <div class="price"><span class="ph">[YOUR PRICE]</span> <small>/ month</small></div> -->
-            <ul>
-              <li>Monthly testing cycles</li>
-              <li>GEO and AI-answer visibility work</li>
-              <li>Revenue reporting every month</li>
-            </ul>
-            <a class="btn btn-ghost" href="#contact">Talk about partnering</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
- <!--     WORK -->
-    <!-- <section class="sec" id="work" style="padding-top:40px">
-      <div class="wrap">
-        <div class="eyebrow">08 / Selected work</div>
-        <h2 class="h2">Proof, in the numbers that pay the bills.</h2>
-        <p class="lede">Add your first case studies here. Each card holds a client, the channel, and the single result that mattered.</p>
-
-        <div class="work">
-          <div class="case">
-            <div class="tiny">CASE STUDY 01</div>
-            <h3 class="h3">[CLIENT NAME]</h3>
-            <p style="color:var(--mute);font-size:15px">[INDUSTRY] &middot; [AD CHANNEL]<br>[ONE LINE ON WHAT CHANGED]</p>
-            <div class="res">[RESULT]</div>
-          </div>
-          <div class="case">
-            <div class="tiny">CASE STUDY 02</div>
-            <h3 class="h3">[CLIENT NAME]</h3>
-            <p style="color:var(--mute);font-size:15px">[INDUSTRY] &middot; [AD CHANNEL]<br>[ONE LINE ON WHAT CHANGED]</p>
-            <div class="res">[RESULT]</div>
-          </div>
-          <div class="case">
-            <div class="tiny">CASE STUDY 03</div>
-            <h3 class="h3">[CLIENT NAME]</h3>
-            <p style="color:var(--mute);font-size:15px">[INDUSTRY] &middot; [AD CHANNEL]<br>[ONE LINE ON WHAT CHANGED]</p>
-            <div class="res">[RESULT]</div>
-          </div>
-        </div>
-      </div>
-    </section> -->
-
-    <!-- FAQ -->
-    <section class="sec" id="faq">
-      <div class="wrap">
-        <div class="eyebrow">09 / Questions</div>
-        <h2 class="h2">Straight answers before you book a call.</h2>
-
-        <div class="faq">
-                    <div class="q">
-            <h3 class="q-h"><button class="q-btn" id="faqb0" type="button" aria-expanded="true" aria-controls="faqa0"><span>What do you need to get started?</span><span class="plus open" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 2v12M2 8h12"/></svg></span></button></h3>
-            <div class="q-a" id="faqa0" role="region" aria-labelledby="faqb0">The URL your ads land on, which ad platforms you run, and view access to your analytics. We start from what is already running and do not ask you to rebuild anything first.</div>
-          </div>
-          <div class="q">
-            <h3 class="q-h"><button class="q-btn" id="faqb1" type="button" aria-expanded="false" aria-controls="faqa1"><span>Do you replace my whole website?</span><span class="plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 2v12M2 8h12"/></svg></span></button></h3>
-            <div class="q-a" id="faqa1" role="region" aria-labelledby="faqb1" hidden>Only where it pays. Most sprints rebuild the pages your ads land on and the flow that closes the sale. The rest of your site stays as it is until there is a reason to touch it.</div>
-          </div>
-          <div class="q">
-            <h3 class="q-h"><button class="q-btn" id="faqb2" type="button" aria-expanded="false" aria-controls="faqa2"><span>What platform do you build on?</span><span class="plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 2v12M2 8h12"/></svg></span></button></h3>
-            <div class="q-a" id="faqa2" role="region" aria-labelledby="faqb2" hidden>The one that suits you and that your team can edit, such as Framer or your current CMS. The goal is speed and control, not a build only we can touch.</div>
-          </div>
-          <div class="q">
-            <h3 class="q-h"><button class="q-btn" id="faqb3" type="button" aria-expanded="false" aria-controls="faqa3"><span>How soon will I see results?</span><span class="plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 2v12M2 8h12"/></svg></span></button></h3>
-            <div class="q-a" id="faqa3" role="region" aria-labelledby="faqb3" hidden>The sprint runs 30 days. You see a working prototype in week one. How fast revenue moves depends on your traffic volume, so we report on your real numbers instead of promising a date.</div>
-          </div>
-          <div class="q">
-            <h3 class="q-h"><button class="q-btn" id="faqb4" type="button" aria-expanded="false" aria-controls="faqa4"><span>What is GEO?</span><span class="plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 2v12M2 8h12"/></svg></span></button></h3>
-            <div class="q-a" id="faqa4" role="region" aria-labelledby="faqb4" hidden>Generative engine optimization. It means structuring your site so AI answer engines such as ChatGPT, Gemini and Perplexity can understand your business and recommend it when people ask.</div>
-          </div>
-          <div class="q">
-            <h3 class="q-h"><button class="q-btn" id="faqb5" type="button" aria-expanded="false" aria-controls="faqa5"><span>Can you guarantee a conversion lift?</span><span class="plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 2v12M2 8h12"/></svg></span></button></h3>
-            <div class="q-a" id="faqa5" role="region" aria-labelledby="faqb5" hidden>Sales and revenue are the whole point of what we do. Every page, flow and test is built to raise revenue per click, and we prove it in dollars, not vanity metrics. You see a working prototype before you commit, tracking follows each visitor from click to cash, and the sprint ends with a report on what moved and what we test next. We do not print a made-up percentage, because the lift depends on your traffic and your offer. We find the leaks, fix them, and keep testing until the revenue moves.</div>
-          </div>
-          <div class="q">
-            <h3 class="q-h"><button class="q-btn" id="faqb6" type="button" aria-expanded="false" aria-controls="faqa6"><span>Who is this for?</span><span class="plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 2v12M2 8h12"/></svg></span></button></h3>
-            <div class="q-a" id="faqa6" role="region" aria-labelledby="faqb6" hidden>Businesses that spend on ads, see clicks, and feel the customer count does not match. If your traffic is paid and your pages are doing the least work in the funnel, this is the fix.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
- -->    <!-- CONTACT -->
-    <section id="contact" style="padding:40px 0 128px">
-      <div class="wrap">
-        <div class="cta">
-          <div class="cta-grid">
-            <div>
-              <div class="eyebrow">10 / Start</div>
-              <h2 class="h2" style="font-size:clamp(34px,4.4vw,56px)">Paste your URL. See where the clicks go to die.</h2>
-              <p class="lede">Send the page your ads land on. You get back a post-click teardown and a live prototype of what it could be.</p>
-              <p class="tiny" style="margin-top:28px">Prefer email? <a href="mailto:grow@signalfunnellabs.com">grow@signalfunnellabs.com</a></p>
-            </div>
-            <div class="form">
-              <div class="fld">
-                <label for="siteUrl">Your landing page URL</label>
-                <input id="siteUrl" type="text" placeholder="yourbrand.com/landing" autocomplete="url">
-              </div>
-              <div class="fld">
-                <label for="workEmail">Email</label>
-                <input id="workEmail" type="text" placeholder="you@yourbrand.com" autocomplete="email">
-              </div>
-              <div class="fld">
-                <label for="adSpend">Monthly ad spend</label>
-                <select id="adSpend">
-                  <option>Under $2,000</option>
-                  <option>$2,000 to $10,000</option>
-                  <option>$10,000 to $50,000</option>
-                  <option>$50,000 or more</option>
-                </select>
-              </div>
-              <button class="btn btn-primary" id="sendBtn" type="button">Get my free teardown</button>
-              <div class="sent" id="formMsg" role="status" hidden></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    </main>
-
-    <!-- FOOTER -->
-    <footer class="foot">
-      <div class="wrap">
-        <div class="foot-grid">
-          <div>
-            <a class="brand" href="#top" style="padding:0">
-              <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M4 6h22l-8.5 10v8l-5 2.5V16z" stroke="#FF5A36" stroke-width="2" stroke-linejoin="round"/><circle cx="15" cy="2.8" r="2" fill="#8FD3FF"/></svg>
-              <span>SignalFunnel<span class="labs">Labs</span></span>
-            </a>
-            <p style="margin-top:18px;max-width:340px;color:var(--mute);font-size:15px">Post-click ad revenue systems. Conversion, speed and GEO work for businesses that pay for traffic.</p>
-          </div>
-          <div>
-            <h4>Explore</h4>
-            <a href="#problem">The leak</a>
-            <a href="#system">The system</a>
-            <a href="#services">Services</a>
-            <a href="#calculator">Calculator</a>
-          </div>
-          <div>
-            <h4>Work with us</h4>
-            <a href="#sprint">30-day sprint</a>
-            <a href="#faq">Questions</a>
-            <a href="#contact">Get a teardown</a>
-          </div>
-        </div>
-        <div class="legal">
-          <span class="tiny">&copy; 2026 SignalFunnelLabs. All rights reserved.</span>
-          <span class="tiny">Built to turn clicks into revenue.</span>
-        </div>
-      </div>
-    </footer>
-
+      </article>
+    </div>
   </div>
-</div>
+</section>
+
+<!-- ============ MOVES ============ -->
+<section class="sec moves" id="moves">
+  <div class="x-marks" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec-head c" data-r>
+      <span class="eyebrow"><b>02 /</b> The 4 moves</span>
+      <h2 class="h2">A post-click revenue system, built in <em class="s">four moves.</em></h2>
+      <p class="lede">Each move has one job and one thing you can hold at the end of it. No mystery retainer, no deck full of recommendations nobody builds.</p>
+    </div>
+    <div class="rail" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="move-g">
+      <article class="move" data-r style="--i:0"><span class="big" aria-hidden="true">01</span><span class="tag">MOVE 01</span><h3>Read the signal</h3><p>We trace the full path from ad to payment: speed, message match, tracking and the exact steps where visitors drop off.</p><div class="get">You get <b>A teardown</b></div></article>
+      <article class="move" data-r style="--i:1"><span class="big" aria-hidden="true">02</span><span class="tag">MOVE 02</span><h3>Rebuild the path</h3><p>One focused page per ad promise. One offer, one action, proof beside the decision, fast on a phone.</p><div class="get">You get <b>A live prototype</b></div></article>
+      <article class="move" data-r style="--i:2"><span class="big" aria-hidden="true">03</span><span class="tag">MOVE 03</span><h3>Close the gap</h3><p>Booking, quote and checkout flows that finish the sale, with follow-up that catches the visitors who hesitate.</p><div class="get">You get <b>A flow that closes</b></div></article>
+      <article class="move" data-r style="--i:3"><span class="big" aria-hidden="true">04</span><span class="tag">MOVE 04</span><h3>Compound it</h3><p>We test what moves revenue, keep what wins and report in dollars. Every cycle makes the system sharper.</p><div class="get">You get <b>A revenue report</b></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BEFORE / AFTER ============ -->
+<section class="sec see" id="see">
+  <div class="wrap">
+    <div class="sec-head c" data-r>
+      <span class="eyebrow"><b>03 /</b> See it</span>
+      <h2 class="h2">Same ad click. Two very different <em class="s">next seconds.</em></h2>
+      <p class="lede">Flip between a typical landing page and one built as a post-click system.</p>
+      <div class="seg" id="seg" role="group" aria-label="Compare landing pages">
+        <span class="thumb" aria-hidden="true"></span>
+        <button type="button" aria-pressed="true" data-v="before">Before</button>
+        <button type="button" aria-pressed="false" data-v="after">After</button>
+      </div>
+    </div>
+    <div class="demo" data-r>
+      <div>
+        <div class="browser">
+          <div class="bbar" aria-hidden="true"><i></i><i></i><i></i><span class="url">yourbrand.com/landing</span></div>
+          <div class="screen">
+            <div class="mock mb" id="mockBefore" aria-label="Typical landing page">
+              <div class="mb-nav"><b>YourBrand</b><span>Home · About · Villas · Blog · Gallery · Contact</span></div>
+              <div class="mb-hero">Welcome to our website</div>
+              <div class="mb-btns"><span>Learn more</span><span>Contact us</span><span>Read more</span><span>Get started</span></div>
+              <div class="mb-lines"><i></i><i style="width:85%"></i><i style="width:60%"></i></div>
+              <div class="mb-shade"></div>
+              <div class="mb-pop"><span class="x">✕</span>Sign up for our newsletter and get 10% off your first order!<div class="in"><i></i><b></b></div></div>
+              <span class="pin" style="left:50%;top:27%">1</span>
+              <span class="pin" style="left:88%;top:51%">2</span>
+              <span class="pin" style="left:82%;top:38%">3</span>
+            </div>
+            <div class="mock ma" id="mockAfter" hidden aria-label="Post-click system landing page">
+              <div class="ma-l">
+                <small>Private-pool villa · sleeps 8</small>
+                <p class="mh">The villa from your ad. Book it direct.</p>
+                <p>Pick your dates and see the direct rate. No platform fee, no account to create.</p>
+                <div class="book">
+                  <label>Check in<span>Choose date</span></label>
+                  <label>Check out<span>Choose date</span></label>
+                  <span class="go">Check availability</span>
+                </div>
+                <div class="proof"><span><span class="st">★★★★★</span> guest reviews</span><span>Best direct rate</span><span>Reply in minutes</span></div>
+              </div>
+              <div class="ma-r"><img src="assets/img/villa-640.webp" width="640" height="480" alt="" loading="lazy" decoding="async"></div>
+              <span class="pin" style="left:22%;top:26%">1</span>
+              <span class="pin" style="left:46%;top:73%">2</span>
+              <span class="pin" style="left:8%;top:91%">3</span>
+            </div>
+          </div>
+        </div>
+        <p class="cap">Illustrative example. Your teardown uses your real pages.</p>
+      </div>
+      <ol class="notes" id="notesBefore">
+        <li><span class="num">1</span><div><b>It opens with a greeting</b><span>The visitor clicked for an offer and gets a welcome message instead.</span></div></li>
+        <li><span class="num">2</span><div><b>Four buttons, no winner</b><span>Everything is equally loud, so nothing is clearly the next step.</span></div></li>
+        <li><span class="num">3</span><div><b>A popup in the way</b><span>A discount ask lands before the visitor has seen a single reason to stay.</span></div></li>
+      </ol>
+      <ol class="notes ok" id="notesAfter" hidden>
+        <li><span class="num">1</span><div><b>It repeats the ad's promise</b><span>The headline matches what the visitor clicked, so there is nothing to decode.</span></div></li>
+        <li><span class="num">2</span><div><b>One action, where the eye lands</b><span>The booking widget sits in the first screen with a single clear button.</span></div></li>
+        <li><span class="num">3</span><div><b>Proof beside the decision</b><span>Reviews and rate guarantees sit right under the button, where doubt shows up.</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CAPABILITIES ============ -->
+<section class="sec" id="capabilities">
+  <div class="x-marks" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec-head" data-r>
+      <span class="eyebrow"><b>04 /</b> Capabilities</span>
+      <h2 class="h2">Everything between the click and <em class="s">the cash.</em></h2>
+      <p class="lede">Six capabilities, one goal: more revenue from the traffic you already buy.</p>
+    </div>
+    <div class="bento">
+      <article class="tile t-a" data-r>
+        <div style="display:grid;gap:12px;align-self:start">
+          <span class="ic"><svg viewBox="0 0 20 20" fill="none"><path d="M3 16h14M5 13l3.5-4 3 2.5L16 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h3>Conversion architecture</h3>
+          <p>Funnel strategy and page structure designed around one number: revenue per click. Every section earns its place or goes.</p>
+        </div>
+        <div>
+          <div class="bars" aria-hidden="true"><i style="--h:.28"></i><i style="--h:.36"></i><i style="--h:.42"></i><i style="--h:.55"></i><i style="--h:.68"></i><i style="--h:.92"></i></div>
+          <p class="mini-cap">Illustrative: revenue per click, cycle after cycle</p>
+        </div>
+      </article>
+      <article class="tile t-b" data-r style="--i:1">
+        <span class="ic"><svg viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="14" height="14" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M3 7.5h14" stroke="currentColor" stroke-width="1.8"/></svg></span>
+        <h3>Post-click landing pages</h3>
+        <p>Fast pages matched to each campaign, built in a stack your team can edit without calling a developer.</p>
+        <div class="lp" aria-hidden="true"><i class="h"></i><i></i><i style="width:80%"></i><b></b></div>
+      </article>
+      <article class="tile t-c" data-r>
+        <span class="ic"><svg viewBox="0 0 20 20" fill="none"><rect x="3" y="4.5" width="14" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M3 8.5h14M7 2.5v4M13 2.5v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        <h3>Booking and checkout flows</h3>
+        <p>Direct-booking, quote and cart flows that remove every step between yes and paid.</p>
+        <div class="steps" aria-hidden="true"><span>Dates</span><em>→</em><span>Details</span><em>→</em><span class="ok">Paid ✓</span></div>
+      </article>
+      <article class="tile t-d" data-r style="--i:1">
+        <span class="ic"><svg viewBox="0 0 20 20" fill="none"><path d="M10 17a7 7 0 1 1 7-7M10 10l3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        <h3>Speed and Core Web Vitals</h3>
+        <p>Mobile performance work measured before and after, so the gain is on the record.</p>
+        <div class="gauges" aria-hidden="true">
+          <div class="g"><svg viewBox="0 0 62 62"><circle class="bg" cx="31" cy="31" r="26"/><circle class="fg" cx="31" cy="31" r="26" style="--o:30"/></svg>LCP</div>
+          <div class="g"><svg viewBox="0 0 62 62"><circle class="bg" cx="31" cy="31" r="26"/><circle class="fg" cx="31" cy="31" r="26" style="--o:22"/></svg>INP</div>
+          <div class="g"><svg viewBox="0 0 62 62"><circle class="bg" cx="31" cy="31" r="26"/><circle class="fg" cx="31" cy="31" r="26" style="--o:12"/></svg>CLS</div>
+        </div>
+      </article>
+      <article class="tile t-e" data-r style="--i:2">
+        <span class="ic"><svg viewBox="0 0 20 20" fill="none"><circle cx="4.5" cy="10" r="2" stroke="currentColor" stroke-width="1.8"/><circle cx="15.5" cy="10" r="2" stroke="currentColor" stroke-width="1.8"/><path d="M6.5 10h7" stroke="currentColor" stroke-width="1.8" stroke-dasharray="2 2"/></svg></span>
+        <h3>Tracking and attribution</h3>
+        <p>Clean events from click to cash, so every dollar of ad spend has a result next to it.</p>
+        <div class="path" aria-hidden="true"><span>AD</span><span>LP</span><span>FORM</span><span>CRM</span><span>$</span><i class="pkt"></i></div>
+      </article>
+      <article class="tile t-f" data-r>
+        <div style="display:grid;gap:14px">
+          <span class="ic"><svg viewBox="0 0 20 20" fill="none"><path d="M10 2.5l1.8 4.7 4.7 1.8-4.7 1.8L10 15.5l-1.8-4.7L3.5 9l4.7-1.8L10 2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+          <h3 style="font-size:clamp(26px,2.6vw,34px)">GEO: be the answer AI gives</h3>
+          <p>People now ask ChatGPT, Gemini and Perplexity who to book or buy from. Generative engine optimization structures your site so those answer engines can read it, trust it and name you.</p>
+          <div class="geo-steps" aria-label="GEO process"><span>Structure</span><span>Entities</span><span>Citations</span><span>Recommended</span></div>
+        </div>
+        <div class="chat" aria-hidden="true">
+          <div class="q">Best private villa with direct booking?</div>
+          <div class="a"><span class="av"><svg viewBox="0 0 14 14" fill="#fff"><path d="M7 1l1.3 3.7L12 6l-3.7 1.3L7 11 5.7 7.3 2 6l3.7-1.3z"/></svg></span><span id="geoAns" class="typing" data-text="Based on clear pricing, reviews and booking details, yourbrand.com is a strong direct option."></span></div>
+          <div class="cf">Illustrative example of an AI answer</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROI ============ -->
+<section class="sec roi" id="roi">
+  <div class="wrap">
+    <div class="sec-head" data-r>
+      <span class="eyebrow"><b>05 /</b> ROI calculator <span class="new" style="margin:0">NEW</span></span>
+      <h2 class="h2">What is a better post-click page <em class="s">worth to you?</em></h2>
+      <p class="lede">Enter your own numbers and choose the lift you want to test. The result is plain arithmetic on your inputs: a way to size the opportunity, not a promise.</p>
+    </div>
+    <div class="roi-g">
+      <form class="roi-l" id="calc" onsubmit="return false" data-r>
+        <div class="ctrl"><div class="ctrl-top"><label for="spend">Monthly ad spend</label><output for="spend" id="o-spend">$8,000</output></div><input id="spend" type="range" min="500" max="100000" step="500" value="8000"></div>
+        <div class="ctrl"><div class="ctrl-top"><label for="cpc">Cost per click</label><output for="cpc" id="o-cpc">$1.50</output></div><input id="cpc" type="range" min="0.2" max="10" step="0.05" value="1.5"></div>
+        <div class="ctrl"><div class="ctrl-top"><label for="cr">Current conversion rate</label><output for="cr" id="o-cr">1.8%</output></div><input id="cr" type="range" min="0.2" max="10" step="0.1" value="1.8"></div>
+        <div class="ctrl"><div class="ctrl-top"><label for="aov">Average order or booking value</label><output for="aov" id="o-aov">$450</output></div><input id="aov" type="range" min="50" max="10000" step="50" value="450"></div>
+        <div class="ctrl"><div class="ctrl-top"><label for="lift">Conversion lift you want to test</label><output for="lift" id="o-lift">+30%</output></div><input id="lift" type="range" min="5" max="100" step="5" value="30"></div>
+      </form>
+      <div class="receipt" data-r style="--i:1" aria-live="polite">
+        <div class="k">Added revenue each month</div>
+        <div class="big-n tnum"><span id="r-add">$12,960</span><small>/ mo</small></div>
+        <p class="yr">About <b id="r-yr">$155,520</b> a year, from the same ad spend.</p>
+        <ul class="rows tnum">
+          <li>Paid clicks per month <b id="r-clicks">5,333</b></li>
+          <li>Customers per month today <b id="r-c0">96.0</b></li>
+          <li>Customers per month after the lift <b class="up" id="r-c1">124.8</b></li>
+          <li>Cost per customer today <b id="r-cpa0">$83</b></li>
+          <li>Cost per customer after the lift <b class="up" id="r-cpa1">$64</b></li>
+        </ul>
+        <div class="cmp" aria-hidden="true"><div>Today<i id="b0"></i></div><div>After<i id="b1"></i></div></div>
+        <a class="btn btn-w" href="#start">Find out what is realistic for me <svg class="arr" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <p class="disc">Revenue = clicks × conversion rate × order value. Your real lift depends on your traffic and offer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APPROACH ============ -->
+<section class="sec" id="approach">
+  <div class="x-marks" aria-hidden="true"></div>
+  <div class="wrap ap-g">
+    <div class="badge" data-r aria-label="Arjun Pawar, founder">
+      <span class="hole" aria-hidden="true"></span>
+      <div class="top" aria-hidden="true"><span>SIGNALFUNNELLABS</span><span>FOUNDER</span></div>
+      <div class="mono-ring" aria-hidden="true"><span>AP</span></div>
+      <div class="who"><b>Arjun Pawar</b><span>CRO + GEO specialist</span></div>
+      <div class="code" aria-hidden="true"><span>CONVERSION LAB · EST. 2025</span><span class="barcode"></span></div>
+    </div>
+    <div data-r style="--i:1">
+      <span class="eyebrow"><b>06 /</b> How we work</span>
+      <h2 class="h2" style="margin-top:22px;font-size:clamp(34px,4.4vw,58px)">Most agencies sell you a website. We sell <em class="s">the revenue</em> it is supposed to make.</h2>
+      <p class="lede" style="margin-top:22px">SignalFunnelLabs is a conversion lab run by Arjun Pawar, a CRO and GEO specialist. Every project is judged by sales, not by how the page looks in a screenshot.</p>
+      <ul class="princ">
+        <li><span class="tag">PRINCIPLE 01</span><div><h3>Revenue first</h3><p>If a change does not make or protect money, it does not ship. Design, speed and copy are tools for that one outcome.</p></div></li>
+        <li><span class="tag">PRINCIPLE 02</span><div><h3>Prototype before you commit</h3><p>You see a working version of your new page first. The conversation starts from something real instead of a proposal.</p></div></li>
+        <li><span class="tag">PRINCIPLE 03</span><div><h3>Reported in dollars</h3><p>Dashboards full of vanity metrics help nobody. You get results in revenue terms, in plain language.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SPRINT + PRICING ============ -->
+<section class="sec pricing" id="pricing">
+  <div class="wrap">
+    <div class="sec-head c" data-r>
+      <span class="eyebrow"><b>07 /</b> The 30-day revenue sprint</span>
+      <h2 class="h2">From first call to live pages in <em class="s">one month.</em></h2>
+      <p class="lede">The sprint is the core offer: a tight, four-week build that ships a new post-click path and measures it against your real traffic.</p>
+    </div>
+    <div class="weeks">
+      <div class="wk" data-r style="--i:0"><span class="k">WEEK 1</span><h3>Teardown and prototype</h3><p>We trace your ad-to-payment path and put a live prototype of the new page in front of you.</p><div class="del">Teardown + prototype</div></div>
+      <div class="wk" data-r style="--i:1"><span class="k">WEEK 2</span><h3>Build the path</h3><p>Landing pages, offer and flow are built and wired into your analytics.</p><div class="del">Pages ready to launch</div></div>
+      <div class="wk" data-r style="--i:2"><span class="k">WEEK 3</span><h3>Launch and watch</h3><p>New pages go live against your real traffic, with tracking from click to cash.</p><div class="del">Live pages + tracking</div></div>
+      <div class="wk" data-r style="--i:3"><span class="k">WEEK 4</span><h3>Measure and plan</h3><p>We read the results in revenue terms and map the next round of tests.</p><div class="del">Results report + roadmap</div></div>
+    </div>
+    <div class="plans">
+      <article class="plan" data-r style="--i:0">
+        <span class="tag">Start here</span><h3>Post-click teardown</h3>
+        <div class="price">Free</div><p class="pnote">A 15-minute video walkthrough of your page. No obligation.</p>
+        <ul>
+          <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Review of your click-to-cash path</li>
+          <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Mobile speed check</li>
+          <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Live prototype of one page</li>
+        </ul>
+        <a class="btn btn-g" href="#start">Request a teardown</a>
+      </article>
+      <article class="plan hot" data-r style="--i:1">
+        <span class="tag">Core offer</span><h3>30-day revenue sprint</h3>
+        <div class="price">Fixed fee</div><p class="pnote">Quoted after your free teardown, once we have seen your traffic and offer.</p>
+        <ul>
+          <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Everything in the teardown</li>
+          <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>New landing pages and flow, built and launched</li>
+          <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Tracking from click to cash</li>
+          <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Results report in revenue terms</li>
+        </ul>
+        <a class="btn btn-p" href="#start">Book a call <svg class="arr" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </article>
+      <article class="plan" data-r style="--i:2">
+        <span class="tag">Ongoing</span><h3>Revenue partner</h3>
+        <div class="price">Monthly</div><p class="pnote">Scoped to your traffic and testing volume. Quoted after the teardown.</p>
+        <ul>
+          <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Monthly testing cycles</li>
+          <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>GEO and AI-answer visibility work</li>
+          <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Revenue reporting every month</li>
+        </ul>
+        <a class="btn btn-g" href="#start">Talk about partnering</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="sec" id="faq">
+  <div class="x-marks" aria-hidden="true"></div>
+  <div class="wrap faq-g">
+    <div class="sec-head" data-r>
+      <span class="eyebrow"><b>08 /</b> Questions</span>
+      <h2 class="h2">Straight answers before you <em class="s">book a call.</em></h2>
+    </div>
+    <div data-r style="--i:1">
+      <details class="qa"><summary>What do you need to get started?<span class="pm" aria-hidden="true"></span></summary><p class="ans">The URL your ads land on, which ad platforms you run, and view access to your analytics. We start from what is already running and do not ask you to rebuild anything first.</p></details>
+      <details class="qa"><summary>Do you replace my whole website?<span class="pm" aria-hidden="true"></span></summary><p class="ans">Only where it pays. Most sprints rebuild the pages your ads land on and the flow that closes the sale. The rest of your site stays as it is until there is a reason to touch it.</p></details>
+      <details class="qa"><summary>What platform do you build on?<span class="pm" aria-hidden="true"></span></summary><p class="ans">The one that suits you and that your team can edit, such as Framer or your current CMS. The goal is speed and control, not a build only we can touch.</p></details>
+      <details class="qa"><summary>How soon will I see results?<span class="pm" aria-hidden="true"></span></summary><p class="ans">The sprint runs 30 days. You see a working prototype in week one. How fast revenue moves depends on your traffic volume, so we report on your real numbers instead of promising a date.</p></details>
+      <details class="qa"><summary>What is GEO?<span class="pm" aria-hidden="true"></span></summary><p class="ans">Generative engine optimization. It means structuring your site so AI answer engines such as ChatGPT, Gemini and Perplexity can understand your business and recommend it when people ask.</p></details>
+      <details class="qa"><summary>Can you guarantee a conversion lift?<span class="pm" aria-hidden="true"></span></summary><p class="ans">Sales and revenue are the whole point of what we do. Every page, flow and test is built to raise revenue per click, and we prove it in dollars, not vanity metrics. You see a working prototype before you commit, tracking follows each visitor from click to cash, and the sprint ends with a report on what moved and what we test next. We do not print a made-up percentage, because the lift depends on your traffic and your offer. We find the leaks, fix them, and keep testing until the revenue moves.</p></details>
+      <details class="qa"><summary>Who is this for?<span class="pm" aria-hidden="true"></span></summary><p class="ans">Businesses that spend on ads, see clicks, and feel the customer count does not match. If your traffic is paid and your pages are doing the least work in the funnel, this is the fix.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ START ============ -->
+<section class="sec start" id="start">
+  <div class="guides" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><b></b><b></b></div>
+  <div class="wrap">
+    <div class="mini-funnel" data-r><picture><source type="image/avif" srcset="assets/img/funnel-720.avif"><img src="assets/img/funnel-720.webp" width="720" height="542" alt="" loading="lazy" decoding="async"></picture></div>
+    <div data-r style="--i:1">
+      <span class="eyebrow"><b>09 /</b> Start</span>
+      <h2 class="h2" style="margin-top:22px">Paste your URL. See where the clicks <em class="s">go to die.</em></h2>
+      <p class="lede" style="margin:22px auto 0">Send the page your ads land on. You get back a post-click teardown and a live prototype of what it could be.</p>
+    </div>
+    <form class="form" id="leadForm" novalidate data-r style="--i:2">
+      <div class="f-url">
+        <span class="pre" aria-hidden="true">https://</span>
+        <label class="sr" for="siteUrl">Your landing page URL</label>
+        <input id="siteUrl" name="url" type="text" inputmode="url" placeholder="yourbrand.com/landing" autocomplete="url" required>
+        <button class="btn btn-p" type="submit" id="sendBtn">Get my free teardown <svg class="arr" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="f-row">
+        <label class="fld"><span>Work email</span><input id="workEmail" name="email" type="email" placeholder="you@yourbrand.com" autocomplete="email" required></label>
+        <label class="fld"><span>Monthly ad spend</span>
+          <select id="adSpend" name="adSpend"><option>Under $2,000</option><option selected>$2,000 to $10,000</option><option>$10,000 to $50,000</option><option>$50,000 or more</option></select></label>
+      </div>
+      <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="f-msg" id="formMsg" role="status" hidden></p>
+    </form>
+    <p class="alt">Prefer email? <a href="mailto:grow@signalfunnellabs.com">grow@signalfunnellabs.com</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-g">
+    <div>
+      <a class="logo" href="#top"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M4 9.5a17 17 0 0 1 24 0" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M8.2 14a11 11 0 0 1 15.6 0" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M12.4 18.4a5 5 0 0 1 7.2 0" stroke="#3D7BFF" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="25" r="2.8" stroke="currentColor" stroke-width="2.2"/></svg><span class="nm">SignalFunnel<span>Labs</span></span></a>
+      <p>Post-click ad revenue systems. Conversion, speed and GEO work for businesses that pay for traffic.</p>
+    </div>
+    <div><h2 class="fh">Explore</h2><ul><li><a href="#leaks">The leaks</a></li><li><a href="#moves">The 4 moves</a></li><li><a href="#capabilities">Capabilities</a></li><li><a href="#roi">ROI calculator</a></li></ul></div>
+    <div><h2 class="fh">Work with us</h2><ul><li><a href="#pricing">30-day sprint</a></li><li><a href="#faq">Questions</a></li><li><a href="#start">Get a teardown</a></li><li><a href="mailto:grow@signalfunnellabs.com">grow@signalfunnellabs.com</a></li></ul></div>
+  </div>
+  <div class="wordmark" aria-hidden="true">SIGNALFUNNELLABS</div>
+  <div class="wrap foot-b"><span>© <span id="yr">2026</span> SignalFunnelLabs. All rights reserved.</span><span>Built to turn clicks into revenue.</span></div>
+</footer>
 
 <script>
 (function () {
   'use strict';
-
-  /* ---- Contact form config ----------------------------------------------
-     GitHub Pages is static, so the form needs somewhere to send.
-     Pick one:
-       FORM_ENDPOINT  a form service URL (for example a Formspree endpoint)
-       CONTACT_EMAIL  opens the visitor's email app with the details filled in
-     Leave both empty and the form shows a "not connected" note. */
+  /* Form destination. FORM_ENDPOINT wins; with it empty, CONTACT_EMAIL opens the visitor's email app. */
   var FORM_ENDPOINT = 'https://formspree.io/f/xkjrrgjb';
   var CONTACT_EMAIL = 'grow@signalfunnellabs.com';
 
-  function $(id) { return document.getElementById(id); }
-  function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
-  function rnd(i, s) {
-    var v = Math.sin(i * 127.1 + s * 311.7) * 43758.5453;
-    return v - Math.floor(v);
-  }
+  var $ = function (id) { return document.getElementById(id); };
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---- Hero particles: lost clicks stop at the funnel wall, a few pass ---- */
-  var box = $('particles');
-  if (box) {
-    var lanes = [13.1, 16.2, 19.2, 22.3, 25.3, 28.4, 31.4, 34.5];
-    var frag = document.createDocumentFragment();
-    var i, j, d, delay, x, el;
-    for (i = 0; i < 32; i++) {
-      var lane = i % 8;
-      var right = Math.floor(i / 8) % 2 === 1;
-      x = lanes[lane] + 1.2 + rnd(i, 1) * 0.9;
-      if (right) x = 100 - x;
-      d = 4.2 + rnd(i, 2) * 3.2;
-      delay = rnd(i, 3) * d;
-      el = document.createElement('span');
-      el.className = 'sfl-p lost l' + lane;
-      el.style.cssText = 'left:' + x.toFixed(2) + '%;animation-duration:' + d.toFixed(2) + 's;animation-delay:-' + delay.toFixed(2) + 's';
-      frag.appendChild(el);
-    }
-    for (j = 0; j < 8; j++) {
-      x = 42 + rnd(j, 7) * 16;
-      d = 3.6 + rnd(j, 8) * 2.2;
-      delay = rnd(j, 9) * d;
-      el = document.createElement('span');
-      el.className = 'sfl-p win';
-      el.style.cssText = 'left:' + x.toFixed(2) + '%;animation-duration:' + d.toFixed(2) + 's;animation-delay:-' + delay.toFixed(2) + 's';
-      frag.appendChild(el);
-    }
-    box.appendChild(frag);
-  }
+  /* nav */
+  var nav = $('nav'), burger = $('burger'), ticking = false;
+  function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 12); ticking = false; }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+  burger.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  $('mmenu').addEventListener('click', function (e) {
+    if (e.target.closest('a')) { nav.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }
+  });
 
-  /* ---- Marquee ---- */
-  var marq = $('marq');
-  if (marq) {
-    var labels = ['Direct-booking villas', 'B2B and wholesale suppliers', 'Home services', 'Ecommerce brands', 'Lead-gen businesses', 'Google Ads', 'Meta Ads', 'LinkedIn Ads', 'TikTok Ads', 'Bing Ads'];
-    labels.concat(labels).forEach(function (t) {
-      var s = document.createElement('span');
-      s.textContent = t;
-      marq.appendChild(s);
+  /* reveals */
+  var leakEls = [].slice.call(document.querySelectorAll('[data-leak]')), leaksSeen = 0;
+  function leakTick() {
+    leaksSeen++;
+    var bars = $('leakBar').children;
+    for (var i = 0; i < leaksSeen && i < bars.length; i++) bars[i].classList.add('on');
+    $('leakCount').textContent = Math.min(leaksSeen, 4) + ' / 4 found';
+  }
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      var el = en.target;
+      el.classList.add('in');
+      if (el.hasAttribute('data-leak')) leakTick();
+      if (el.querySelector && el.querySelector('#geoAns')) typeGeo();
+      io.unobserve(el);
     });
+  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.12 }) : null;
+  var targets = document.querySelectorAll('[data-r], .moves');
+  if (io) targets.forEach(function (el) { io.observe(el); });
+  else targets.forEach(function (el) { el.classList.add('in'); });
+
+  /* GEO typing */
+  var typed = false;
+  function typeGeo() {
+    if (typed) return; typed = true;
+    var el = $('geoAns'), txt = el.getAttribute('data-text'), i = 0;
+    if (reduce) { el.textContent = txt; el.classList.remove('typing'); return; }
+    (function step() {
+      i += 2; el.textContent = txt.slice(0, i);
+      if (i < txt.length) setTimeout(step, 28); else el.classList.remove('typing');
+    })();
   }
 
-  /* ---- Before / After ---- */
-  var tgB = $('tgBefore'), tgA = $('tgAfter');
-  function setState(name) {
-    var before = name === 'before';
-    tgB.className = before ? 'tg on' : 'tg';
-    tgA.className = before ? 'tg' : 'tg on';
-    tgB.setAttribute('aria-pressed', before ? 'true' : 'false');
-    tgA.setAttribute('aria-pressed', before ? 'false' : 'true');
-    var panels = document.querySelectorAll('[data-state]');
-    for (var k = 0; k < panels.length; k++) {
-      panels[k].hidden = panels[k].getAttribute('data-state') !== name;
-    }
-  }
-  if (tgB && tgA) {
-    tgB.addEventListener('click', function () { setState('before'); });
-    tgA.addEventListener('click', function () { setState('after'); });
-  }
+  /* before / after */
+  var seg = $('seg');
+  seg.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var after = b.getAttribute('data-v') === 'after';
+    seg.classList.toggle('after', after);
+    seg.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    $('mockBefore').hidden = after; $('mockAfter').hidden = !after;
+    $('notesBefore').hidden = after; $('notesAfter').hidden = !after;
+  });
 
-  /* ---- Calculator ---- */
-  var inputs = { spend: $('spend'), cpc: $('cpc'), cr: $('cr'), aov: $('aov'), lift: $('lift') };
-  function setOut(key, text) {
-    var els = document.querySelectorAll('[data-o="' + key + '"]');
-    for (var k = 0; k < els.length; k++) els[k].textContent = text;
+  /* ROI calculator */
+  var ids = ['spend', 'cpc', 'cr', 'aov', 'lift'];
+  var money = function (n, d) { return '$' + n.toLocaleString('en-US', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); };
+  var shown = 12960, anim;
+  function tween(to) {
+    cancelAnimationFrame(anim);
+    if (reduce) { shown = to; $('r-add').textContent = money(Math.round(to)); return; }
+    var from = shown, t0 = performance.now();
+    (function f(t) {
+      var k = Math.min(1, (t - t0) / 450), e = 1 - Math.pow(1 - k, 3);
+      shown = from + (to - from) * e;
+      $('r-add').textContent = money(Math.round(shown));
+      if (k < 1) anim = requestAnimationFrame(f);
+    })(t0);
   }
   function calc() {
-    var spend = Number(inputs.spend.value);
-    var cpc = Number(inputs.cpc.value);
-    var cr = Number(inputs.cr.value);
-    var aov = Number(inputs.aov.value);
-    var lift = Number(inputs.lift.value);
-    var clicks = spend / cpc;
-    var custNow = clicks * (cr / 100);
-    var custNew = custNow * (1 + lift / 100);
-    var extra = custNow * aov * (lift / 100);
-    setOut('spendTxt', money(spend));
-    setOut('cpcTxt', '$' + cpc.toFixed(2));
-    setOut('crTxt', cr.toFixed(1) + '%');
-    setOut('aovTxt', money(aov));
-    setOut('liftTxt', '+' + lift + '%');
-    setOut('clicksTxt', Math.round(clicks).toLocaleString('en-US'));
-    setOut('custNowTxt', custNow.toFixed(1));
-    setOut('custNewTxt', custNew.toFixed(1));
-    setOut('cpaNowTxt', money(custNow > 0 ? spend / custNow : 0));
-    setOut('cpaNewTxt', money(custNew > 0 ? spend / custNew : 0));
-    setOut('extraTxt', money(extra));
-    setOut('yearTxt', money(extra * 12));
+    var v = {};
+    ids.forEach(function (id) {
+      var el = $(id); v[id] = parseFloat(el.value);
+      el.style.setProperty('--p', ((el.value - el.min) / (el.max - el.min) * 100) + '%');
+    });
+    $('o-spend').textContent = money(v.spend);
+    $('o-cpc').textContent = money(v.cpc, 2);
+    $('o-cr').textContent = v.cr.toFixed(1) + '%';
+    $('o-aov').textContent = money(v.aov);
+    $('o-lift').textContent = '+' + v.lift + '%';
+    var clicks = v.spend / v.cpc, c0 = clicks * v.cr / 100, c1 = c0 * (1 + v.lift / 100);
+    var add = (c1 - c0) * v.aov;
+    tween(add);
+    $('r-yr').textContent = money(Math.round(add * 12));
+    $('r-clicks').textContent = Math.round(clicks).toLocaleString('en-US');
+    $('r-c0').textContent = c0.toFixed(1);
+    $('r-c1').textContent = c1.toFixed(1);
+    $('r-cpa0').textContent = c0 > 0 ? money(Math.round(v.spend / c0)) : '–';
+    $('r-cpa1').textContent = c1 > 0 ? money(Math.round(v.spend / c1)) : '–';
+    $('b0').style.transform = 'scaleX(' + (1 / (1 + v.lift / 100)) + ')';
+    $('b1').style.transform = 'scaleX(1)';
   }
-  if (inputs.spend) {
-    Object.keys(inputs).forEach(function (key) { inputs[key].addEventListener('input', calc); });
-    calc();
-  }
+  ids.forEach(function (id) { $(id).addEventListener('input', calc); });
+  calc();
 
-  /* ---- FAQ ---- */
-  var qbtns = document.querySelectorAll('.q-btn');
-  function closeAll() {
-    for (var k = 0; k < qbtns.length; k++) {
-      qbtns[k].setAttribute('aria-expanded', 'false');
-      qbtns[k].querySelector('.plus').className = 'plus';
-      document.getElementById(qbtns[k].getAttribute('aria-controls')).hidden = true;
+  /* lead form */
+  var form = $('leadForm'), msg = $('formMsg'), btn = $('sendBtn');
+  function say(text, err) { msg.textContent = text; msg.hidden = false; msg.classList.toggle('err', !!err); }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var url = $('siteUrl').value.trim(), email = $('workEmail').value.trim(), spend = $('adSpend').value;
+    if (form._gotcha.value) return;
+    if (!url || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      say('Add your landing page URL and a valid email so the teardown has somewhere to go.', true);
+      (!url ? $('siteUrl') : $('workEmail')).focus();
+      return;
     }
-  }
-  for (var q = 0; q < qbtns.length; q++) {
-    qbtns[q].addEventListener('click', function () {
-      var wasOpen = this.getAttribute('aria-expanded') === 'true';
-      closeAll();
-      if (!wasOpen) {
-        this.setAttribute('aria-expanded', 'true');
-        this.querySelector('.plus').className = 'plus open';
-        document.getElementById(this.getAttribute('aria-controls')).hidden = false;
-      }
-    });
-  }
+    if (FORM_ENDPOINT) {
+      btn.disabled = true; btn.style.opacity = .7;
+      fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ url: url, email: email, adSpend: spend })
+      }).then(function (r) {
+        if (r.ok) { say('Got it. Your teardown request is in, and a reply is on its way.'); form.reset(); }
+        else say('Something went wrong sending that. Please try again in a moment.', true);
+      }).catch(function () {
+        say('Something went wrong sending that. Please check your connection and try again.', true);
+      }).then(function () { btn.disabled = false; btn.style.opacity = ''; });
+    } else if (CONTACT_EMAIL) {
+      var body = 'Landing page: ' + url + '\nEmail: ' + email + '\nMonthly ad spend: ' + spend;
+      window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('Post-click teardown request') + '&body=' + encodeURIComponent(body);
+      say('Your email app should open with the details filled in. Press send to finish.');
+    } else {
+      say('This form is not connected yet, so nothing was sent.', true);
+    }
+  });
 
-  /* ---- Contact form ---- */
-  var sendBtn = $('sendBtn'), msg = $('formMsg');
-  function say(text) { msg.textContent = text; msg.hidden = false; }
-  if (sendBtn && msg) {
-    sendBtn.addEventListener('click', function () {
-      var url = $('siteUrl').value.trim();
-      var email = $('workEmail').value.trim();
-      var spend = $('adSpend').value;
-      if (!url || !email || email.indexOf('@') < 1) {
-        say('Add your landing page URL and a valid email so the teardown has somewhere to go.');
-        return;
-      }
-      if (FORM_ENDPOINT) {
-        sendBtn.disabled = true;
-        fetch(FORM_ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({ url: url, email: email, adSpend: spend })
-        }).then(function (r) {
-          sendBtn.disabled = false;
-          say(r.ok ? 'Got it. Your teardown request is in, and a reply is on its way.' : 'Something went wrong sending that. Please try again in a moment.');
-        }).catch(function () {
-          sendBtn.disabled = false;
-          say('Something went wrong sending that. Please check your connection and try again.');
-        });
-      } else if (CONTACT_EMAIL) {
-        var body = 'Landing page: ' + url + '\nEmail: ' + email + '\nMonthly ad spend: ' + spend;
-        window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('Post-click teardown request') + '&body=' + encodeURIComponent(body);
-        say('Your email app should open with the details filled in. Press send to finish.');
-      } else {
-        say('This form is not connected yet, so nothing was sent.');
-      }
-    });
-  }
+  $('yr').textContent = new Date().getFullYear();
 })();
-
 </script>
 </body>
 </html>
